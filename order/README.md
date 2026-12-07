@@ -10,6 +10,7 @@ of the 2-layer board at OSH Park. Whether the board is ready for that order is i
 |---|---|
 | [`../kicad/meter-clock-rev-6-a-gerbers.zip`](../kicad/meter-clock-rev-6-a-gerbers.zip) | **The file to upload.** It lies beside the board file because the pre-order check only takes a zip there |
 | `gerbers/` | The same ten files, unpacked, to look at: byte for byte what is in the zip |
+| [`look/`](look/) | Pictures drawn from the zip's own files, not from the board file: `top.png` (top copper, silkscreen, holes), `bottom.png` (bottom copper seen through the board), `mask-top.png`, `mask-bottom.png`, `holes.png` (plated holes blue, unplated magenta) |
 
 | In the zip | Layer |
 |---|---|
