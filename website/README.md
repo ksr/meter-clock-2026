@@ -6,8 +6,8 @@ readable view of them, with navigation and search. Nothing is written twice: the
 documents, copied or cut up when the site is built, so a fact is changed in the README (or the document it is in)
 and the site follows.
 
-**Not published yet.** Its address is to be `https://meterclock.cottageworker.com` (Ken, 2026-12-07); it is a
-setting in `mkdocs-publish.yml`.
+**Published since 2026-12-07** at `https://meterclock.cottageworker.com`, the name Ken chose that day; the
+address is a setting in `mkdocs-publish.yml`. Every push to `main` publishes the site again.
 
 | File | What |
 |---|---|
@@ -48,13 +48,16 @@ A new `##` section in the README has to be given a page in `stage.py` (`PAGES`);
 it is. A new order folder shows on "The order's record" by itself.
 
 **Never on the site:** anything `stage.py` does not name; a `CLAUDE.md`, if there ever is one; any drawing that is
-not Ken's (Molex's drawing of the USB connector is not in this repository at all). No e-mail address.
+not Ken's (Molex's drawing of the USB connector is not in this repository at all). No address written with an
+at sign and no mailto link: the footer gives the contact address spelled out in words, as Ken's other project
+sites do.
 
 ## Publishing
 
 `.github/workflows/website.yml` runs on every push to `main` (or by hand: Actions -> website -> Run workflow): it
 builds `website/build.sh publish` on GitHub's machine, so every push proves the site builds. It deploys to GitHub
 Pages only when the repository variable `PAGES_DEPLOY` is `true` (Settings -> Secrets and variables -> Actions ->
-Variables) and Pages is on (Settings -> Pages -> Source: GitHub Actions). Neither is set. For the site to answer at
-its address, the custom domain goes into Settings -> Pages and a CNAME record for the name, pointing at
-`ksr.github.io`, into the DNS of cottageworker.com.
+Variables) and Pages is on (Settings -> Pages -> Source: GitHub Actions). Both are set, since 2026-12-07, with
+the custom domain `meterclock.cottageworker.com` in Settings -> Pages and a CNAME record `meterclock` ->
+`ksr.github.io` in the DNS of cottageworker.com. So a push to `main` is a publication: what is pushed is on the
+site a minute or two later.
