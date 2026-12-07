@@ -182,9 +182,9 @@ the board edge that the drawing keeps clear of copper under the shell. It is the
 
 ## Open before a first order
 
-A first order is planned at OSH Park, whose 2-layer service makes boards in threes. Three things stand between
-the design and that order: the pre-order check, a real connector laid on the 1:1 print, and the choices listed
-last.
+A first order is planned at OSH Park, whose 2-layer service makes boards in threes: one set of three boards
+(decided 2026-12-07). Three things stand between the design and that order: the pre-order check, a real
+connector laid on the 1:1 print, and the choices listed under "Still to decide".
 
 ### The board against OSH Park's limits
 
@@ -206,7 +206,7 @@ service is 1.6 mm thick with 1 oz copper, purple mask and a gold (ENIG) finish
 | Silkscreen text height | 0.8 mm (14 texts), 0.9 mm (2), 1.0 mm (38) | no figure given on the pages read | not settled by a number |
 | Board thickness | 1.6 mm in the file | 1.6 mm; the only other 2-layer thickness is 0.8 mm, on the 2 oz service ([services](https://docs.oshpark.com/services/)) | see "Still to decide", 1 |
 | Board size | 68.56 x 40.31 mm (2.699 x 1.587 in) | 0.25 in or more a side, up to 16 x 22 in ([board outline](https://docs.oshpark.com/submitting-orders/board-outline/)) | ok |
-| Price | 4.28 square inches | $5 a square inch for three boards, in threes only ([two-layer](https://docs.oshpark.com/services/two-layer/)) | about $21.42 for three, $42.84 for six |
+| Price | 4.28 square inches | $5 a square inch for three boards, in threes only ([two-layer](https://docs.oshpark.com/services/two-layer/)) | about $21.42 for the three boards of this order |
 
 Not given on the pages read: a tolerance for where the outline is cut, the least board between two holes (0.74 mm
 here, at the USB contacts) and between a hole and the edge (0.61 mm at the two top mounting holes), and how a hole
@@ -307,7 +307,11 @@ decided here.
    board's connector edge, 68.56 mm. This has not been tried, and the mounting holes have not been compared
    with the drawings. *If the holes have to match the case:* the four mounting holes move, and whatever stands
    near them.
-10. **Three boards or six.** OSH Park's 2-layer service sells in threes.
+
+### Decided
+
+- **Three boards in this order** (Ken, 2026-12-07): one set of three at OSH Park, whose 2-layer service sells in
+  threes. Nothing on the board changes with the count.
 
 ## For the software to come
 

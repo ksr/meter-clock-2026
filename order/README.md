@@ -76,4 +76,4 @@ OSH Park shows each layer after the upload. Check there:
    the right way round on the top view;
 5. the service is the 2-layer one at 1.6 mm, unless the thickness is decided otherwise.
 
-OSH Park sells this service in threes.
+OSH Park sells this service in threes. This order is one set of three boards (decided 2026-12-07).
