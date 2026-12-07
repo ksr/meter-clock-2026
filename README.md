@@ -7,9 +7,9 @@ cases. Software for it is still to come.
 **Status, 2026-12-07: a design on paper, with order files made; nothing is ordered.** The board has not been
 built, and nothing has been tested on hardware. The files for a first order at OSH Park are in
 [`order/`](order/README.md), and the board is held against OSH Park's published limits below. The pre-order
-check passes on those files with six warnings. Still open: the six warnings wait for a look, nine choices are
-undecided, and a real connector has not been laid on the 1:1 print. All of it is under "Open before a first
-order".
+check passes on those files with six warnings. Decided on 2026-12-07: the board goes to OSH Park as it stands,
+three boards. Placing the order is still to be done. What is left open is not a change to the board: the optional
+header, the screws at one hole, and the case. All of it is under "Open before a first order".
 
 ![The board with the standard parts fitted](images/meter-clock-top.png)
 
@@ -144,10 +144,10 @@ The numbers are in [`docs/CHECKS.txt`](docs/CHECKS.txt).
 
 ## The case
 
-Ken's laser-cut cases, drawn between 2013 and 2016 for the earlier meter clock boards. This board keeps the same
-outline width and the same four mounting holes, but **its fit in either case has not been tried**: the buttons
-and the USB connector have to come out through the cut-out in the back panel, which is about 80 mm long and
-27 mm deep in `2meterback.svg`.
+Ken's laser-cut cases, drawn between 2013 and 2016 for the earlier meter clock boards. This board's four
+mounting holes match the hole pattern drawn in every one of the case files (below), but **its fit in either
+case has not been tried**: the buttons and the USB connector have to come out through the cut-out in the back
+panel, which is 80 mm long and 27 mm deep in `2meterback.svg`.
 
 The drawings are as they were drawn in 2013 to 2016 and are not final until a trial of each case has been cut.
 
@@ -164,6 +164,41 @@ tabs in `2meter.svg` are 10 x 3 mm. The SVG pages are 290 mm (`2meter.svg`) and 
 
 The three SketchUp files are Ken's originals with one thing changed: a folder name inside a saved export path
 was overwritten (three bytes in each file). The drawings themselves are untouched.
+
+### The board's mounting holes against the drawings (2026-12-07)
+
+**Measured on the board** (the board file and the unplated drill file): four holes of 3.20 mm, 2.54 and
+63.50 mm from the left edge and 2.54 and 38.10 mm from the bottom edge. They are 60.96 mm apart one way and
+35.56 mm the other (2.4 x 1.4 inches), on an outline of 68.56 x 40.31 mm.
+
+**Measured in `2meter.svg`** (its paths are in millimetres): the plate of 65 x 115 mm, drawn three times,
+carries the positions of four round holes 3.0 mm across, their centres 35.56 mm apart across the plate and
+60.96 mm apart along it, the pattern centred on the plate. That is the board's pattern exactly. The back panel
+in `2meterback.svg` is 60 x 115 mm with a notch 80.0 mm long and 26.98 mm deep, open to one long edge and
+centred on the panel's length to within 0.08 mm.
+
+**Those four holes are not drawn in `2meter.svg`.** In the file each of them is 24 points with no line from
+one to the next (96 lone "move to" commands in the plate's path, the same in all three copies), so nothing is
+stroked: drawn with Inkscape, the plate shows its outline, the two 3 mm holes at its ends and its six slots,
+and no board holes. A laser cutting from this file as it is would not cut them. The file is as it was drawn in
+2013 and has not been changed here; the SketchUp file is where the holes are real. It is one of the things the
+trial cut of the case has to deal with.
+
+**Read from the three SketchUp files** (by finding point coordinates in the files, not with SketchUp, so
+with less certainty than the SVG): each holds exactly one rectangle of four 3.0 mm holes at 60.96 x 35.56 mm.
+In `2meter.skp` it is centred on a plate of 115 x 65 mm; in `6910.skp` and `base-2.skp`, the 3-dial drawings,
+on a plate of 165 x 65 mm.
+
+**Inferred, not drawn anywhere:** that plate is the base, and the board stands on it on four M3 screws or
+standoffs; the case's 3.0 mm holes are snug for M3 and the board's 3.2 mm holes are free. The board then has
+about 12.2 and 12.5 mm of plate beyond its two long edges. If the back panel stands across the base's 115 mm
+length, as its own length of 115 mm suggests, the whole 68.56 mm edge with the buttons and the USB socket
+lies inside the 80 mm notch with 4.4 to 7.1 mm to spare at each end, whichever way round the board goes.
+
+**Not determined:** which long edge of the base the back panel stands at, and so which way round the board
+goes (there is no assembly drawing); how far the USB socket and the buttons sit behind the back panel, and
+whether the 27 mm depth of the notch clears them at the standoff height used; the size of the cut-out in the
+3-dial drawings.
 
 ## The USB connector's footprint
 
@@ -183,10 +218,10 @@ the board edge that the drawing keeps clear of copper under the shell. It is the
 
 ## Open before a first order
 
-A first order is planned at OSH Park, whose 2-layer service makes boards in threes: one set of three boards
-(decided 2026-12-07). The pre-order check passes. What stands between the design and that order: a look at
-the check's six warnings, a real connector laid on the 1:1 print, and the choices listed under "Still to
-decide".
+A first order is planned at OSH Park, whose 2-layer service makes boards in threes. The pre-order check
+passes, and it is decided (2026-12-07, under "Decided" below) that the board and the order zip go to OSH Park
+as they stand, one set of three boards. **The order itself has not been placed.** What is still open, under
+"Still to decide", changes nothing on the board.
 
 ### The board against OSH Park's limits
 
@@ -206,7 +241,7 @@ service is 1.6 mm thick with 1 oz copper, purple mask and a gold (ENIG) finish
 | Solder mask between pads | 0.349 mm at the USB contacts, the least on the board | 4 mil (0.1016 mm) or more ([two-layer](https://docs.oshpark.com/services/two-layer/)) | ok |
 | Silkscreen lines | text lines 0.15 mm; part outlines 0.12 mm and wider (0.12 mm is KiCad's standard outline) | 5 mil (0.127 mm) recommended, 3 mil (0.0762 mm) for short lines and text (same page) | text ok; the 0.12 mm outlines are 0.007 mm under the recommended width and above the least |
 | Silkscreen text height | 0.8 mm (14 texts), 0.9 mm (2), 1.0 mm (38) | no figure given on the pages read | not settled by a number |
-| Board thickness | 1.6 mm in the file | 1.6 mm; the only other 2-layer thickness is 0.8 mm, on the 2 oz service ([services](https://docs.oshpark.com/services/)) | see "Still to decide", 1 |
+| Board thickness | 1.6 mm in the file | 1.6 mm; the only other 2-layer thickness is 0.8 mm, on the 2 oz service ([services](https://docs.oshpark.com/services/)) | 1.6 mm for this order (see "Decided") |
 | Board size | 68.56 x 40.31 mm (2.699 x 1.587 in) | 0.25 in or more a side, up to 16 x 22 in ([board outline](https://docs.oshpark.com/submitting-orders/board-outline/)) | ok |
 | Price | 4.28 square inches | $5 a square inch for three boards, in threes only ([two-layer](https://docs.oshpark.com/services/two-layer/)) | about $21.42 for the three boards of this order |
 
@@ -251,13 +286,13 @@ board, the Gerbers and the zip are the same files as before. One failure had bee
 cured in the schematic: the clock chip's battery pin is fed by a coin cell whose symbol did not say it is a
 power source. The symbol says so now; the board file is untouched.
 
-A pass is not an order. The six warnings wait for a look, and nothing on the board has been changed for any of
-them:
+The six warnings are accepted for this order: that follows from the decision of 2026-12-07 to order the board
+as it stands ("Decided", below). Nothing on the board has been changed for any of them:
 
 | Warning | What it is |
 |---|---|
 | 11 named nets reach one pin (A2, A3, BLUE, D12, D13, GRN, LED, POT, RED, SPKR, TEMP) | spare ATmega pins that carry a name and nothing else |
-| the name line is 1.00 mm tall, stroke 0.15 mm | the check asks 1.2 mm for the board's name; see "Still to decide", 2 |
+| the name line is 1.00 mm tall, stroke 0.15 mm | the check asks 1.2 mm for the board's name; it stays 1.0 mm for this order |
 | the name line "runs under Y2" | it lies inside the clearance margin drawn round the 32 kHz crystal, 0.36 mm below the crystal's can, not under it |
 | the reference and value of S2 and S3 (`S2`, `UP`, `S3`, `DOWN`) inside the buttons' outline | the box round each text reaches 0.13 mm into the drawn button body; the letters themselves are clear of it |
 | BAT1, JP1, U1 and U2 have no body drawn | the battery holder, the FTDI header, the ATmega and the DS1307 have outlines on the silkscreen but none on the drawing layer the check reads |
@@ -273,48 +308,48 @@ established from the Molex drawing's recommended layout, with both of its views 
 footprint, and by comparison with KiCad's own mini-B footprints: seen from the part side with the opening at
 the top, 5 V is the right-hand contact and ground the left-hand one.
 
-### Still to decide
-
-Each is as it stands in the board file today, with what changes if it is decided otherwise. None of them is
-decided here.
-
-1. **Board thickness: 1.6 mm.** The connector's contact tails and shell legs are 1.8 mm long (tolerance
-   0.5 mm), so on 1.6 mm they come through by about 0.2 mm and can end inside the hole. With plated holes that
-   still solders, but the joint cannot be seen standing proud. OSH Park's other 2-layer thickness is 0.8 mm, on
-   its 2 oz service: the tails come through 1.0 mm, the board bends more under the side-pressed buttons and the
-   USB plug, and that service takes longer. *If 0.8 mm:* the thickness figure in the board file and the service
-   chosen at the order; no copper moves.
-2. **The name on the silkscreen:** `METER CLOCK rev6-a   cottageworker.com`, 1.0 mm tall, along the bottom
-   edge. *If the wording changes or it is made 1.2 mm tall:* that one text (at 1.2 mm it grows from 33 to about
-   40 mm and still fits between the two bottom holes), and the order files are made again.
-3. **No fuse on the USB power.** *If a fuse is wanted:* a new part in the 5 V track from the USB connector, in
-   the schematic and on the board, next to the connector.
-4. **Printed text beside three mounting holes.** A 6 mm screw head or a 7 mm washer on the part side would
-   cover part of `JP1` and `FTDI` (top left hole; `JP1` starts 0.13 mm from the hole's edge), of `C4 100n`
-   (top right) and of `16 MHz` (bottom right). *If they should be clear:* those four texts move by 1 to 2 mm;
-   no copper moves.
-5. **The optional FTDI header and the top left mounting hole.** With JP1 fitted, the end of the header's
-   plastic body is 2.54 mm from the hole's centre: a screw head wider than 5.08 mm on the part side meets it (a
-   6 mm head by 0.46 mm). Without the header there is nothing there. *If it should clear a 6 mm head:* JP1, its
-   six tracks and its labels move about 1 mm to the right.
-6. **The labels under the USB connector.** `J3 USB mini-B` and `POWER ONLY` begin 2 mm in from the connector's
-   left side, because the board's one via and a top-side track are in the way of moving them further left. *If
-   they should sit centred under the connector:* the via and that track move as well.
-7. **Which header JP1 is:** right-angle pointing off the board, as rendered, or straight. A parts choice;
-   nothing on the board changes.
-8. **The shell lands on the part side.** Each reaches 0.30 mm into the strip at the board edge that Molex's
-   drawing keeps clear of copper under the shell. It is the shell's own copper (ground). *If that strip should
-   be bare:* the two shell pads get a smaller land on the part side, in the footprint and on the board.
-9. **The case.** The existing meter clock case (the drawings in `case/`) is expected to take this board,
-   because the cut-out in its back panel for the buttons and connectors, about 80 mm, is wider than the
-   board's connector edge, 68.56 mm. This has not been tried, and the mounting holes have not been compared
-   with the drawings. *If the holes have to match the case:* the four mounting holes move, and whatever stands
-   near them.
+No connector has been laid on the print yet. The order does not wait for it (that too follows from "order as
+it stands"), so the print, or the first bare board, is where a connector is tried before one is soldered.
 
 ### Decided
 
+- **The board is to be ordered as it stands** (Ken, 2026-12-07). Asked "Order the meter clock board as it stands,
+  with no changes?", the answer was "Yes, as is". The board file and the order zip (SHA-256 beginning
+  `09403556`) go to OSH Park unchanged. What follows from that, for this order and not as a rule for a later
+  revision:
+  - **Thickness 1.6 mm**, as in the file. The connector's contact tails and shell legs are 1.8 mm long
+    (tolerance 0.5 mm), so they come through by about 0.2 mm and can end inside the hole. With plated holes
+    that still solders, but the joint cannot be seen standing proud.
+  - **The name line stays** `METER CLOCK rev6-a   cottageworker.com`, 1.0 mm tall.
+  - **No fuse** on the USB power.
+  - **The printed text beside three mounting holes stays where it is.** A 6 mm screw head or a 7 mm washer on
+    the part side would cover part of `JP1` and `FTDI` (top left hole; `JP1` starts 0.13 mm from the hole's
+    edge), of `C4 100n` (top right) and of `16 MHz` (bottom right).
+  - **JP1 stays where it is,** its body's end 2.54 mm from the top left hole's centre (see "Still to decide",
+    2).
+  - **The labels under the USB connector stay.** `J3 USB mini-B` and `POWER ONLY` begin 2 mm in from the
+    connector's left side, because the board's one via and a top-side track are in the way of moving them
+    further left.
+  - **The shell lands stay on both sides.** On the part side each reaches 0.30 mm into the strip at the board
+    edge that Molex's drawing keeps clear of copper under the shell. It is the shell's own copper (ground).
+  - **The pre-order check's six warnings are accepted** as listed above.
+  - **The order does not wait for a connector to be laid on the 1:1 print.**
 - **Three boards in this order** (Ken, 2026-12-07): one set of three at OSH Park, whose 2-layer service sells in
   threes. Nothing on the board changes with the count.
+
+### Still to decide
+
+None of these changes the board, so none of them holds up the order.
+
+1. **The optional FTDI header JP1:** whether it is fitted, and which kind: right-angle pointing off the board,
+   as rendered, or straight. A parts choice.
+2. **The screws at the top left mounting hole.** With JP1 fitted, the end of the header's plastic body is
+   2.54 mm from the hole's centre: a screw head wider than 5.08 mm on the part side meets it (a 6 mm head by
+   0.46 mm). Without the header there is nothing there. What goes on the part side of the holes also decides
+   whether the text beside three of them is covered.
+3. **The case.** The board's four mounting holes match the hole pattern in every case drawing; what is not
+   known is told under "The case" above. A trial cut of each case is still to be made, and the 2-dial cutting
+   drawing does not cut the four board holes as it is.
 
 ## For the software to come
 

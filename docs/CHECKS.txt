@@ -357,7 +357,8 @@ How to run them again, from the repository's top folder (macOS paths; KiCad 10):
      the design review, supply names, the URL, the power LED, polarity, fab limits (track 0.203, hole
      0.400, ring 0.200), the committed tree, one revision everywhere (6-A), the parts list, footprints,
      fit, sourcing, the placement drawing, layer order, the outline (closed, 68.6 x 40.3 mm).
-     The six warnings, as printed. They wait for a look; nothing on the board was changed for them:
+     The six warnings, as printed. Nothing on the board was changed for them; they are accepted for
+     this order by the decision of 2026-12-07 to order the board as it stands (README, "Decided"):
        WARN  ONE-PIN NETS 11 named nets reach one pin: A2, A3, BLUE, D12, D13, GRN, LED, POT, RED,
                           SPKR, TEMP
        WARN  NAME + REV   'METER CLOCK rev6-a   cottageworker.com' is 1.00 mm tall, stroke 0.15:

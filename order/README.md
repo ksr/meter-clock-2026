@@ -3,12 +3,15 @@
 **Nothing has been ordered.** These are the files a board house is sent, made on 2026-12-07 for a first order
 of the 2-layer board at OSH Park.
 
+**Decided, 2026-12-07 (Ken): the board is to be ordered as it stands, "Yes, as is".** The zip named below goes to OSH
+Park unchanged, at 1.6 mm, one set of three boards. Placing the order is still to be done.
+
 The pre-order check (`pcb-check` at its commit `a59bad9`, run 2026-12-07 on the board file and this zip) says
 PASS: no failures, six warnings. The warnings are: 11 named nets that reach one pin; the name line 1.00 mm
 tall; the name line inside the margin round Y2; the reference and value of S2 and S3 inside the buttons'
-outline; BAT1, JP1, U1 and U2 with no body drawn; VCC tracks of 0.30 mm with no plane. What each one is, and
-what else is still open before an order (nine choices, and a real connector laid on the 1:1 print), is in the
-main [README](../README.md) under "Open before a first order".
+outline; BAT1, JP1, U1 and U2 with no body drawn; VCC tracks of 0.30 mm with no plane. They are accepted for
+this order with the decision above. What each one is, what the decision settles and what is still open (none
+of it a change to the board) is in the main [README](../README.md) under "Open before a first order".
 
 ## What is here
 
@@ -80,6 +83,6 @@ OSH Park shows each layer after the upload. Check there:
 3. the two slots of the USB shell are there, near the top edge on the right, as slots and not as round holes;
 4. top and bottom copper, both masks and the top silkscreen are each on their own layer, and the text reads
    the right way round on the top view;
-5. the service is the 2-layer one at 1.6 mm, unless the thickness is decided otherwise.
+5. the service is the 2-layer one at 1.6 mm.
 
 OSH Park sells this service in threes. This order is one set of three boards (decided 2026-12-07).
