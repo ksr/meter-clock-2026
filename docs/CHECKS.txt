@@ -387,10 +387,10 @@ How to run them again, from the repository's top folder (macOS paths; KiCad 10):
    are 50 mm and 2 inches by construction. Whether a given printer keeps the scale is what the bars are
    for.
 
-   The order (2026-12-07): one set of three bare boards of rev6-a, ordered at OSH Park by Ken Rother
-   from the zip above (SHA-256 09403556fc5a77d184102a6db816aa145bda848c341a464f18073c5d41a53594). As
+   The order (2026-12-07): one set of three bare boards of rev6-a, ordered at OSH Park by Ken Rother,
+   OSH Park order SmoXe6hw, from the zip above (SHA-256 09403556fc5a77d184102a6db816aa145bda848c341a464f18073c5d41a53594). As
    decided: the board as it stands, the 2-layer service at 1.6 mm. What was picked on OSH Park's site
-   and the order number are not recorded here.
+   is not recorded here.
      After the order was placed, the pre-order check was run once more on the same board and zip (the
      same pcb-check, a59bad9; this repository at 3bab7cf, which adds the schematic as a PDF beside the
      board and changes no design file), this time with its archive step. Result as before:
@@ -402,7 +402,9 @@ How to run them again, from the repository's top folder (macOS paths; KiCad 10):
      kicad/FABRICATED.md:
        | 2026-12-07 | 6-a | 3bab7cfcca20 | `09403556fc5a77d184102a6db816aa145bda848c341a464f18073c5d41a53594` | OSH Park |  | `order-2026-12-07-rev6-a` |
      (the commit in that line is the repository when the record was made; the empty column is the
-     order number). One change was made by hand to the stored report: its last line ended with the
+     order number, not known when the check ran). The number, SmoXe6hw, was written into that column
+     by hand the same day: the check does not write a second time into a folder that is there
+     already, so running it again would not have added it. One other change was made by hand to the stored report: its last line ended with the
      path of a temporary folder on the computer that ran the check, and that path was replaced by
      words saying so. NOTE.txt in that folder says exactly what was changed.
      From the order on, rev6-a is not changed: the board file, the schematic, the Gerbers and the zip

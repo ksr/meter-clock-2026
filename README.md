@@ -5,7 +5,7 @@ the board layout as a KiCad 10 project, with the documents made from them, and t
 cases. Software for it is still to come.
 
 **Status, 2026-12-07: ordered, not yet received.** Three bare boards of rev6-a were ordered at OSH Park on
-2026-12-07, one set of three. The boards have not been received, nothing has been built, and nothing has been
+2026-12-07, one set of three (OSH Park order SmoXe6hw). The boards have not been received, nothing has been built, and nothing has been
 tested on hardware. The files the order was made from are in [`order/`](order/README.md), the record of the
 order is in [`kicad/order-2026-12-07-rev6-a/`](kicad/order-2026-12-07-rev6-a/NOTE.txt) and
 [`kicad/FABRICATED.md`](kicad/FABRICATED.md), and the board is held against OSH Park's published limits below.
@@ -229,12 +229,12 @@ the board edge that the drawing keeps clear of copper under the shell. It is the
 ### Ordered, 2026-12-07
 
 The first order of this board was placed at OSH Park on 2026-12-07 by Ken Rother: **one set of three bare
-boards of rev6-a.**
+boards of rev6-a, OSH Park order SmoXe6hw.**
 
 - **What was ordered:** the board as it stands, from the order zip `kicad/meter-clock-rev-6-a-gerbers.zip`,
   SHA-256 `09403556fc5a77d184102a6db816aa145bda848c341a464f18073c5d41a53594`.
 - **The service:** as decided, OSH Park's 2-layer service at 1.6 mm, which sells boards in threes. What was
-  picked on OSH Park's site is not recorded here, and neither is the order number yet.
+  picked on OSH Park's site is not recorded here.
 - **Before it:** the pre-order check passed with no failures and six warnings, and the decision was to order
   the board with no changes ("Decided", below).
 - **The record:** [`kicad/FABRICATED.md`](kicad/FABRICATED.md) has the order's line, and

@@ -1,12 +1,12 @@
 # Order files: meter clock rev6-a
 
-**Ordered on 2026-12-07 at OSH Park: one set of three bare boards.** The boards have not been received.
+**Ordered on 2026-12-07 at OSH Park, order SmoXe6hw: one set of three bare boards.** The boards have not been received.
 Nothing is built and nothing is tested on hardware. These are the files the order was made from, made on
 2026-12-07 for a first order of the 2-layer board at OSH Park.
 
 **Decided, 2026-12-07 (Ken): the board is ordered as it stands, "Yes, as is".** The order was placed the same day,
 by Ken Rother, from the zip named below, unchanged; as decided, at 1.6 mm on the 2-layer service, one set of three
-boards. What was picked on OSH Park's site is not recorded here, and neither is the order number yet.
+boards. What was picked on OSH Park's site is not recorded here.
 
 **From the order on, rev6-a is not changed.** The board file, the schematic, the files in `gerbers/` and the zip
 stay as they are; a change to the design is a new revision with a new letter. The record of the order is in

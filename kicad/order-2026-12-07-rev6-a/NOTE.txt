@@ -2,7 +2,8 @@ About this folder
 =================
 
 This folder is the record of the order of the meter clock board rev6-a: three boards, ordered
-at OSH Park on 2026-12-07. It was made by the pre-order check (pcb-check --archive) on that day.
+at OSH Park on 2026-12-07, OSH Park order SmoXe6hw. It was made by the pre-order check
+(pcb-check --archive) on that day.
 
 What is here
 
@@ -28,5 +29,12 @@ the check wrote them.
 
 What this folder does not say
 
-It records what was made for the order and that the check passed. The order number is not here
-yet. The boards are not received, nothing is built and nothing is tested on hardware.
+It records what was made for the order and that the check passed. The boards are not received,
+nothing is built and nothing is tested on hardware.
+
+The order number
+
+The check was run before the order number was known, so it left the number's column empty in
+the order's line in ../FABRICATED.md. The number, SmoXe6hw, was written into that column by hand
+afterwards, on the same day. Running the check again would not have done it: it does not write a
+second time into a folder that is there already. Nothing else in that line was changed.
