@@ -1,0 +1,393 @@
+(footprint "USB_Mini-B_Molex_54819-0519_Horizontal"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "USB mini-B receptacle, right angle, through hole, Molex 54819-0519. Drawn from Molex sales drawing SD-54819-026 sheet 1, recommended PCB pattern. Origin on the board edge at the centre line; the plug goes in from -Y.")
+	(tags "USB mini-B Molex 54819 548190519 through hole")
+	(property "Reference" "REF**"
+		(at 0 9.6 0)
+		(layer "F.SilkS")
+		(uuid "e23cb94a-99ee-4459-ace9-a3b505c4f930")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "USB_Mini-B_Molex_54819-0519_Horizontal"
+		(at 0 11.2 0)
+		(layer "F.Fab")
+		(uuid "00c20ca5-5234-40b1-990a-efd7ab4e8177")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "62b63179-7e25-4065-8e88-f6fa00df05bb")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3c75fb79-8a5b-4cc6-8d82-5029f151e333")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -3.97 3.4)
+		(end -3.97 7.12)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "7b6814b9-a81f-4f85-87ca-d9fb8f525927")
+	)
+	(fp_line
+		(start -3.97 7.12)
+		(end -2.6 7.12)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "e9e9239c-1295-407e-9dc5-4934e68976d4")
+	)
+	(fp_line
+		(start 3.97 3.4)
+		(end 3.97 7.12)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "082170f9-feec-48b6-9a12-ef56c987b370")
+	)
+	(fp_line
+		(start 3.97 7.12)
+		(end 2.6 7.12)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "2c135277-dbd0-4a14-883b-62c924ab7f8e")
+	)
+	(fp_line
+		(start -5.35 0)
+		(end 5.35 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "d34a489f-857c-4971-9ff0-bd16b22ee18c")
+	)
+	(fp_line
+		(start -4.75 -2.25)
+		(end 4.75 -2.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "2d0d25c6-355e-41e5-8492-ae125743fafa")
+	)
+	(fp_line
+		(start -4.75 8.149999)
+		(end -4.75 -2.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "1b9d9fc5-b572-46bb-8e7f-c613b56cc056")
+	)
+	(fp_line
+		(start 4.75 -2.25)
+		(end 4.75 8.149999)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "03145979-ff44-4018-bc07-f27c1977d746")
+	)
+	(fp_line
+		(start 4.75 8.149999)
+		(end -4.75 8.149999)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "b0f7a4db-1e32-4d34-b8ca-64210bf4e0db")
+	)
+	(fp_line
+		(start -3.85 -2)
+		(end 3.85 -2)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "fb7a001b-36a3-4305-929a-a9fb4ad118b4")
+	)
+	(fp_line
+		(start -3.85 7)
+		(end -3.85 -2)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "6dab8dbd-bf6f-40a1-bbd0-46ee3d458cab")
+	)
+	(fp_line
+		(start 1.2 7)
+		(end 1.6 6.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "dd70177c-d3cc-43d5-8956-31cb90266715")
+	)
+	(fp_line
+		(start 1.6 6.5)
+		(end 2 7)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "b6c3d1b7-730e-4825-a758-32f1eeff7e47")
+	)
+	(fp_line
+		(start 3.85 -2)
+		(end 3.85 7)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "109717dc-9a74-40cf-8ff9-7c09e2278516")
+	)
+	(fp_line
+		(start 3.85 7)
+		(end -3.85 7)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "6818ca6b-51b6-487a-bb99-a59a3362a254")
+	)
+	(fp_text user "PCB edge"
+		(at 0 -0.8 0)
+		(layer "Dwgs.User")
+		(uuid "8662b62e-6f6b-4723-b80e-c901cb3f9582")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 3.6 0)
+		(layer "F.Fab")
+		(uuid "78233941-69b2-41cc-8460-11ce006b95b5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole oval
+		(at 1.6 6.8)
+		(size 1.1 1.65)
+		(drill 0.7
+			(offset 0 0.274999)
+		)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "8157aaae-3ca0-4c0c-a248-349cc3b57721")
+	)
+	(pad "2" thru_hole oval
+		(at 0.8 5.6)
+		(size 1.1 1.65)
+		(drill 0.7
+			(offset 0 -0.274999)
+		)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "ed601344-674d-4a71-bd9b-3cb3f57037e5")
+	)
+	(pad "3" thru_hole oval
+		(at 0 6.8)
+		(size 1.1 1.65)
+		(drill 0.7
+			(offset 0 0.274999)
+		)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "ab489bae-5d71-4b4b-bd4f-2cb4b6432cca")
+	)
+	(pad "4" thru_hole oval
+		(at -0.8 5.6)
+		(size 1.1 1.65)
+		(drill 0.7
+			(offset 0 -0.274999)
+		)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "841b3c1b-b71d-40c8-af5a-f1b5e91dbf23")
+	)
+	(pad "5" thru_hole oval
+		(at -1.6 6.8)
+		(size 1.1 1.65)
+		(drill 0.7
+			(offset 0 0.274999)
+		)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "44fa4b57-337b-4671-97ec-cac80142b40c")
+	)
+	(pad "SH" thru_hole oval
+		(at -3.65 1.75)
+		(size 1.7 2.7)
+		(drill oval 0.7 1.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "a3801ada-1f1d-4238-aeb4-fdba3d05cad6")
+	)
+	(pad "SH" thru_hole oval
+		(at 3.65 1.75)
+		(size 1.7 2.7)
+		(drill oval 0.7 1.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "8e1cbe8d-0e22-4554-8fc9-fc6ec5deb6f0")
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "f6291fb0-e951-4016-9259-8805d6fdc036")
+		(name "no pattern: rear")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -4.4 5) (xy -3 5) (xy -3 7.5) (xy -4.4 7.5)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "e94889f0-fe59-4b93-83e4-17f05a72b99a")
+		(name "no pattern: edge strip")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -3.1 0) (xy 3.1 0) (xy 3.1 1.2) (xy -3.1 1.2)
+			)
+		)
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "d653439a-f2c6-42ad-8b0c-3173e6b733b7")
+		(name "no pattern: rear")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 3 5) (xy 4.4 5) (xy 4.4 7.5) (xy 3 7.5)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

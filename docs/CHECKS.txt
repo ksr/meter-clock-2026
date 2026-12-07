@@ -1,0 +1,326 @@
+Meter clock: checks of 2026-12-07 (KiCad 10.0.6)
+
+Nothing here is tested on hardware. The board has not been built, and no file for a board house has been made.
+These are checks of the design files, and each can be run again from this repository with KiCad 10 and
+the libraries that come with it.
+
+How to run them again, from the repository's top folder (macOS paths; KiCad 10):
+
+   KCLI=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
+   KPY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
+   $KPY tools/make_molex_548190519_footprint.py /tmp/footprint-check        (writes the footprint there, prints part 1)
+   $KCLI sch export netlist --format kicadsexpr -o /tmp/mc.net kicad/meter-clock.kicad_sch
+   $KCLI sch erc --severity-all --format json -o /tmp/mc-erc.json kicad/meter-clock.kicad_sch
+   $KCLI pcb drc --schematic-parity --severity-all --format json -o /tmp/mc-drc.json kicad/meter-clock.kicad_pcb
+   $KPY tools/check_board.py kicad/meter-clock.kicad_pcb /tmp/mc.net /tmp/mc-drc.json /tmp/mc-erc.json    (prints part 2)
+
+
+1. The USB connector's footprint against the Molex drawing
+   (tools/make_molex_548190519_footprint.py; drawing SD-54819-026 sheet 1, "recommended PCB layout",
+   Molex part 54819-0519. The drawing itself is Molex's and is not in this repository.)
+
+   How: the script writes the footprint from the drawing's dimensions, then opens the file it wrote with
+   KiCad's own reader and measures it again: hole centres, hole and slot sizes, land sizes and offsets,
+   the keep-clear areas. Each measured number is put beside the drawing's number and its tolerance.
+   The footprint it writes is the one in kicad/meter-clock.pretty (the same file, apart from the ids KiCad
+   makes anew on every save).
+   A second check was by eye: the footprint was plotted to scale over both views of the drawing's
+   recommended layout (the mounting side and the reverse side) and every hole, slot and land sat on its
+   drawn counterpart. Those overlays contain the drawing, so they are not kept here.
+
+   Footprint USB_Mini-B_Molex_54819-0519_Horizontal read back from USB_Mini-B_Molex_54819-0519_Horizontal.kicad_mod
+   dimension (mm)                                              drawing    tol     file
+   PCB edge to the near end of a shell slot                      0.800 +-0.05    0.800  ok
+   shell slot length                                             1.900 +-0.05    1.900  ok
+   shell slot width                                              0.700 +-0.05    0.700  ok
+   shell slots, centre to centre                                 7.300 +-0.05    7.300  ok
+   shell slots, same distance each side of the centre line       0.000           0.000  ok
+   second slot: same Y, length and width as the first            0.000           0.000  ok
+   slot centre to contact row 1 (D-, ID)                         3.850 +-0.05    3.850  ok
+   row 1: D- and ID at the same distance                         0.000           0.000  ok
+   row 1 to row 2 (VBUS, D+, GND)                                1.200 +-0.05    1.200  ok
+   row 2: VBUS, D+, GND at the same distance                     0.000           0.000  ok
+   across, VBUS to D-                                            0.800 +-0.05    0.800  ok
+   across, D- to D+                                              0.800 +-0.05    0.800  ok
+   across, D+ to ID                                              0.800 +-0.05    0.800  ok
+   across, ID to GND                                             0.800 +-0.05    0.800  ok
+   across, VBUS to GND                                           3.200 +-0.05    3.200  ok
+   D+ on the centre line                                         0.000           0.000  ok
+   contact hole diameter, pad 1 VBUS                             0.700 +-0.05    0.700  ok
+   contact land length, pad 1                                    1.650  +-0.1    1.650  ok
+   contact land width, pad 1                                     1.100 +-0.05    1.100  ok
+   hole centre from the land end, pad 1                          0.550 +-0.05    0.550  ok
+   contact hole diameter, pad 2 D-                               0.700 +-0.05    0.700  ok
+   contact land length, pad 2                                    1.650  +-0.1    1.650  ok
+   contact land width, pad 2                                     1.100 +-0.05    1.100  ok
+   hole centre from the land end, pad 2                          0.550 +-0.05    0.550  ok
+   contact hole diameter, pad 3 D+                               0.700 +-0.05    0.700  ok
+   contact land length, pad 3                                    1.650  +-0.1    1.650  ok
+   contact land width, pad 3                                     1.100 +-0.05    1.100  ok
+   hole centre from the land end, pad 3                          0.550 +-0.05    0.550  ok
+   contact hole diameter, pad 4 ID                               0.700 +-0.05    0.700  ok
+   contact land length, pad 4                                    1.650  +-0.1    1.650  ok
+   contact land width, pad 4                                     1.100 +-0.05    1.100  ok
+   hole centre from the land end, pad 4                          0.550 +-0.05    0.550  ok
+   contact hole diameter, pad 5 GND                              0.700 +-0.05    0.700  ok
+   contact land length, pad 5                                    1.650  +-0.1    1.650  ok
+   contact land width, pad 5                                     1.100 +-0.05    1.100  ok
+   hole centre from the land end, pad 5                          0.550 +-0.05    0.550  ok
+   row 2 lands run away from the edge (shift +)                  0.275           0.275  ok
+   row 1 lands run towards the edge (shift -)                   -0.275          -0.275  ok
+   shell land length                                             2.700  +-0.1    2.700  ok
+   shell land width                                              1.700  +-0.1    1.700  ok
+   shell land past each end of the slot                          0.400 +-0.05    0.400  ok
+   restricted strip: starts at the edge                          0.000           0.000  ok
+   restricted strip: depth from the edge                         1.200  +-0.1    1.200  ok
+   restricted strip: width                                       6.200  +-0.1    6.200  ok
+   rear restricted areas: from the edge                          5.000  +-0.1    5.000  ok
+   rear restricted areas: length                                 2.500  +-0.1    2.500  ok
+   rear restricted areas: between inner edges                    6.000  +-0.1    6.000  ok
+   rear restricted areas: width, first                           1.400  +-0.1    1.400  ok
+   rear restricted areas: width, second                          1.400  +-0.1    1.400  ok
+   connector face in front of the PCB edge                       2.000           2.000  ok
+   connector outline, across                                     7.700           7.700  ok
+   connector outline, face to rear                               9.000           9.000  ok
+
+   Worked out from the above (not dimensions on the drawing):
+     row 1 holes are 5.60 mm from the PCB edge, row 2 holes 6.80 mm
+     nearest two contact holes: 1.442 mm centre to centre, 0.742 mm of board between the holes,
+       0.342 mm between their lands (round ends of radius 0.55 on the hole centres)
+     lands in the same row: 0.50 mm apart
+     copper ring round a contact hole: 0.20 mm at the sides
+     copper ring round a shell slot: 0.50 mm at the sides, 0.40 mm at the ends
+     shell land starts 0.40 mm from the PCB edge; the slot 0.80 mm
+     each shell land reaches 0.30 mm into the restricted edge strip (its own net, the shell)
+
+   RESULT: 0 of 52 dimensions differ from the drawing
+
+
+2. The schematic and the board  (tools/check_board.py)
+
+   How: the schematic's netlist and the board file are read; the script holds what the design is meant to be
+   (the parts, which pins belong together, the widths, the name on the board) and says "ok" for each fact
+   that holds. Every pad's net on the board is compared with the netlist. "No text on a track" is measured
+   with KiCad's own shapes of the drawn letters and of the top-side tracks. Each footprint copied from
+   KiCad's libraries is read beside KiCad's own and every difference in its pads and drawn lines is
+   printed. The last two sections read KiCad's own rule checks of the board (with "schematic parity":
+   board and schematic compared by KiCad) and of the schematic.
+
+   Schematic (from its netlist)
+     ok    21 parts, each with the value and footprint the design names
+     ok    RESET: ATmega pin 1, the pull-up R1 and the optional C3, nothing else  [Net-(U1-PC6({slash}RESET)), 3 pins]
+     ok    the FTDI header's 5 V pin and the jumper JP2 pin 2, nothing else  [Net-(JP1-VCC), 2 pins]
+     ok    5 V: USB VBUS, the jumper's other pin, ATmega pins 7 and 20, DS1307 pin 8  [VCC, 10 pins]
+     ok    ground: USB GND and shell, both buttons, ATmega pins 8 and 22, DS1307 pin 4, FTDI GND  [GND, 17 pins]
+     ok    FTDI DTR to the optional C3, nothing else  [Net-(JP1-DTR), 2 pins]
+     ok    button UP on ATmega pin 4 (PD2), nothing else  [BTN-UP, 2 pins]
+     ok    button DOWN on ATmega pin 5 (PD3), nothing else  [BTN-DN, 2 pins]
+     ok    FTDI TXO from ATmega pin 3 (TXD), nothing else  [ARD-TXOUT, 2 pins]
+     ok    FTDI RXI to ATmega pin 2 (RXD), nothing else  [ARD-RXIN, 2 pins]
+     ok    I2C data: ATmega pin 27, DS1307 pin 5, pull-up  [SDA, 3 pins]
+     ok    I2C clock: ATmega pin 28, DS1307 pin 6, pull-up  [SCL, 3 pins]
+     ok    USB connector pin 2 is connected to nothing
+     ok    USB connector pin 3 is connected to nothing
+     ok    USB connector pin 4 is connected to nothing
+     every net and its pins (41 nets, 91 pins):
+       A2                                 U1.25
+       A3                                 U1.26
+       ARD-RXIN                           JP1.P$3 U1.2
+       ARD-TXOUT                          JP1.P$2 U1.3
+       BLUE                               U1.14
+       BTN-DN                             S3.2 U1.5
+       BTN-UP                             S2.2 U1.4
+       D12                                U1.18
+       D13                                U1.19
+       GND                                BAT1.- C1.1 C2.1 C4.1 C5.1 D1.K J3.5 J3.SH JP1.P$6 JP3.4 JP3.6 JP3.8 S2.1 S3.1 U1.22 U1.8 U2.4
+       GRN                                U1.16
+       LED                                U1.6
+       METER1                             JP3.3 U1.11
+       METER2                             JP3.5 U1.12
+       METER3                             JP3.7 U1.15
+       Net-(BAT1-+)                       BAT1.+1 BAT1.+2 U2.3
+       Net-(D1-PadA)                      D1.A R2.1
+       Net-(JP1-DTR)                      C3.1 JP1.P$1
+       Net-(JP1-VCC)                      JP1.P$4 JP2.2
+       Net-(U1-AREF)                      C4.2 U1.21
+       Net-(U1-PB6(XTAL1{slash}TOSC1))    C1.2 U1.9 Y1.2
+       Net-(U1-PB7(XTAL2{slash}TOSC2))    C2.2 U1.10 Y1.1
+       Net-(U1-PC6({slash}RESET))         C3.2 R1.2 U1.1
+       Net-(U2-X1)                        U2.1 Y2.2
+       Net-(U2-X2)                        U2.2 Y2.1
+       POT                                U1.24
+       RED                                U1.17
+       SCL                                R10.1 U1.28 U2.6
+       SDA                                R7.1 U1.27 U2.5
+       SPKR                               U1.13
+       TEMP                               U1.23
+       VCC                                C5.2 J3.1 JP2.1 R1.1 R10.2 R2.2 R7.2 U1.20 U1.7 U2.8
+       unconnected-(J3-D+-Pad3)           J3.3
+       unconnected-(J3-D--Pad2)           J3.2
+       unconnected-(J3-ID-Pad4)           J3.4
+       unconnected-(JP1-CTS-PadP$5)       JP1.P$5
+       unconnected-(JP3-Pin_1-Pad1)       JP3.1
+       unconnected-(JP3-Pin_10-Pad10)     JP3.10
+       unconnected-(JP3-Pin_2-Pad2)       JP3.2
+       unconnected-(JP3-Pin_9-Pad9)       JP3.9
+       unconnected-(U2-SQW{slash}OUT-Pad7) U2.7
+
+   Board: outline, holes and parts
+     ok    outline 68.56 x 40.31 mm, a plain rectangle
+     ok    no cut-outs or slots in the board other than drilled holes
+     ok    four 3.2 mm mounting holes, not plated; centres from the left and top edges: (2.54, 2.21), (63.50, 2.21), (63.50, 37.77), (2.54, 37.77)
+     ok    21 parts on the board, the same references, values and footprints as in the schematic
+     ok    not fitted as standard (DNP): C3, JP1, JP2
+     ok    every part is on the top side
+     ok    button S2 UP: centre 30.10 mm from the left edge, its pins 4.24 mm from the top edge
+     ok    button S3 DOWN: centre 40.26 mm from the left edge, its pins 4.24 mm from the top edge
+     ok    the two buttons are 10.16 mm (0.4 inch) apart
+     ok    jumper JP2: pin 1 on 5 V, pin 2 on the FTDI header's 5 V pin; 3.81 mm right of the header's last pin, its pins 4.75 and 7.29 mm from the top edge
+     ok    meter header JP3: pin 1 is the square pad at the top left, 6.33 mm from the right edge and 16.18 mm from the top; odd pins 1 to 9 run down the left column, even pins 2 to 10 down the right column
+     ok    meter header JP3: METER1, METER2, METER3 on pins 3, 5, 7 (left column, rows 2 to 4); ground on pins 4, 6, 8 beside them; pins 1, 2, 9, 10 (first and last row) connected to nothing
+
+   USB connector J3 on the board, against Molex drawing SD-54819-026 sheet 1 (mm)
+     ok    board edge to the near end of a shell slot           drawing  0.800   board  0.800
+     ok    shell slot, length                                   drawing  1.900   board  1.900
+     ok    shell slot, width                                    drawing  0.700   board  0.700
+     ok    shell slots, centre to centre                        drawing  7.300   board  7.300
+     ok    slot centre to contact row 1 (D-, ID)                drawing  3.850   board  3.850
+     ok    row 1 to row 2 (VBUS, D+, GND)                       drawing  1.200   board  1.200
+     ok    VBUS to GND, across                                  drawing  3.200   board  3.200
+     ok    contact hole                                         drawing  0.700   board  0.700
+     ok    contact land, length                                 drawing  1.650   board  1.650
+     ok    contact land, width                                  drawing  1.100   board  1.100
+     ok    shell land, length                                   drawing  2.700   board  2.700
+     ok    shell land, width                                    drawing  1.700   board  1.700
+     ok    D+ on the connector's centre line, 53.34 mm from the left edge of the board
+     ok    seen from the part side with the opening at the top, VBUS is on the right and GND on the left
+     ok    VBUS on 5 V, GND and both shell tabs on ground
+     ok    right shell land to the top right mounting hole: 4.06 mm to the hole's edge, 2.66 mm to a 6 mm screw head, 2.16 mm to a 7 mm washer
+     ok    left shell land to the DOWN button's nearest pad: 3.98 mm
+     with a plug body 11 mm wide in the connector (a taken figure, not a measured plug): 3.83 mm from the DOWN
+     button's body and 5.98 mm from its cap; 1.66 mm from a 6 mm screw head on the top right hole and 1.16 mm
+     from a 7 mm washer
+
+   Mounting holes: what lies within 4.5 mm of each centre (a 6 mm screw head reaches 3 mm, a 7 mm washer 3.5 mm)
+     H1: text "JP1" 1.73; printed outline of JP1 2.84; text "FTDI" 3.13; pad JP1.P$6 3.69; text "GND" 4.31; track GND on the back 4.33
+     ok    H1: no track within 3.5 mm of the centre
+     H2: text "C4" 3.05; text "100n" 3.15; track GND on the back 3.79
+     ok    H2: no track within 3.5 mm of the centre
+     H3: text "16 MHz" 2.62; track GND on the back 3.56; track VCC on the back 4.29
+     ok    H3: no track within 3.5 mm of the centre
+     H4: nothing
+     ok    H4: no track within 3.5 mm of the centre
+     ok    no pad, via or drawn part body within 3.5 mm of a mounting hole's centre (the optional FTDI header's
+           body is not drawn in its footprint: see the last lines here)
+     printed text within 3.5 mm of a centre (a screw head or washer would cover part of it): "JP1" at H1, 1.73 mm, "FTDI" at H1, 3.13 mm, "C4" at H2, 3.05 mm, "100n" at H2, 3.15 mm, "16 MHz" at H3, 2.62 mm
+     printed part outline within 3.5 mm of a centre: JP1 at H1, 2.84 mm
+     optional FTDI header JP1, if fitted: the end of its body is 2.54 mm from the top left hole's centre as a
+     right-angle header pointing off the board (2.84 mm as a straight header). A 6 mm screw head reaches 3 mm:
+     it would overlap the header's body by 0.46 mm. The widest head that clears it is 5.08 mm (5.68 mm with a straight header).
+
+   Copper
+     ok    copper layers: 2
+     ok    copper fills: 0 (the 3 zones in the file are the USB connector's keep-clear areas)
+     ok    no other part carries a zone or a keep-clear area
+     ok    track pieces by side: B.Cu 204, F.Cu 11; on the top side only: Net-(JP1-VCC) 15.4 mm, VCC 31.1 mm
+     ok    vias: 1 (VCC, 50.45 mm from the left edge and 8.88 mm from the top, 0.90 mm pad, 0.40 mm hole)
+     ok    no via under a crystal's metal can: the nearest is 14.0 mm from Y1, 32.9 mm from Y2
+     ok    signal tracks: 105 pieces, width 0.2032 mm
+     ok    GND:           0.5 mm wide: 58 pieces, 208.4 mm
+     ok    VCC:           0.5 mm wide: 35 pieces, 103.5 mm; 0.4 mm wide: 5 pieces, 31.1 mm; 0.3 mm wide: 6 pieces, 24.2 mm
+     ok    Net-(JP1-VCC): 0.4 mm wide: 6 pieces, 15.4 mm
+
+   Nets: every pad on the board against the schematic's netlist
+     ok    91 pins in the netlist, 91 on the board with a net, 0 differ
+     pads with no net and no schematic pin (button anchors, mounting holes): 8
+     nets on the board: 41
+
+   Numbers for a board house's limits (mm)
+     copper ring round plated holes (ring: holes): 0.200: 5, 0.250: 1, 0.254: 49, 0.294: 8, 0.305: 10, 0.344: 2, 0.350: 2, 0.381: 5, 0.400: 2, 0.450: 4, 0.500: 4, 0.533: 2, 0.587: 2, 1.581: 1
+       under 0.25: J3.1 0.20, J3.2 0.20, J3.3 0.20, J3.4 0.20, J3.5 0.20
+     holes (size: count): 0.40 plated: 1, 0.70 plated: 5, 0.70 x 1.90 slot plated: 2, 0.80 plated: 5, 0.81 plated: 60, 1.00 plated: 3, 1.02 plated: 15, 1.20 plated: 4, 2.00 plated: 2, 3.20 not plated: 4
+     nearest two holes, edge to edge: 0.742 (J3.1, J3.2); next 0.742 (J3.2, J3.3)
+     copper nearest the board edge: 0.40 (J3.SH); next not of that part: 1.00 (track GND)
+
+   Silkscreen
+     ok    21 of 21 parts have their reference and their value on the silkscreen
+     ok    54 texts; heights (mm: texts) {0.8: 14, 0.9: 2, 1.0: 38}; line 0.15 mm; all at angle [0.0]
+     besides references and values: FTDI OPTION: | JP1 C3 JP2 | OPEN: OFF | CLOSED: FTDI POWERS BOARD | GND | CTS | 5V | RXI | TXO | DTR | POWER ONLY | METER CLOCK rev6-a   cottageworker.com
+     ok    nothing is printed on the back
+     ok    no text is printed on a top-side track or on the via: the nearest are "CLOSED: FTDI POWERS BOARD" 0.16 mm from a track, "OPEN: OFF" 0.16 mm from a track, "OPEN: OFF" 0.16 mm from a track, "CLOSED: FTDI POWERS BOARD" 0.23 mm from a track
+     ok    on the board: METER CLOCK, rev6-a, cottageworker.com
+
+   Footprints copied from KiCad's libraries, each against KiCad's own (mm)
+     ok    PinHeader_1x02_P2.54mm_Vertical
+             KiCad's Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical; no difference
+     ok    R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal_Drill0.81mm
+             KiCad's Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal; hole 0.7 -> 0.8128
+     ok    Crystal_HC49-4H_Vertical_P4.83mm
+             KiCad's Crystal:Crystal_HC49-4H_Vertical; pins 1 and 2 apart 4.88 -> 4.826; hole 0.8 -> 0.8128; pin 1 at 0, 0 -> 0.027, 0
+     ok    Crystal_C38-LF_D3.0mm_L8.0mm_Horizontal_P2.54mm
+             KiCad's Crystal:Crystal_C38-LF_D3.0mm_L8.0mm_Horizontal; pins 1 and 2 apart 1.9 -> 2.54; pad 1 -> 1.3208; hole 0.5 -> 0.8128; pin 1 at 0, 0 -> 2.22, 0; drawn lines: 8 of KiCad's replaced by 4
+     ok    PinHeader_2x05_P2.54mm_Vertical_Pad1.52mm
+             KiCad's Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical; pad 1.7 -> 1.524; hole 1 -> 1.016
+     ok    all 5 are on the board
+
+   KiCad 10.0.6 design rule check of the board, with schematic parity
+     ok    errors: 0
+     ok    unconnected: 0
+     ok    differences between board and schematic: 0
+     warning silk_over_copper: 20 (BAT1 10, D1 2, U2 8)
+
+   KiCad 10.0.6 electrical rule check of the schematic
+     ok    28 reports, the ones docs/CHECKS.txt explains: error power_pin_not_driven 1, warning isolated_pin_label 11, warning unconnected_wire_endpoint 16
+
+   RESULT: 0 wrong
+
+
+   About the mounting holes and the USB plug:
+   - The screw head (6 mm across), the washer (7 mm) and the plug body (11 mm wide) are taken figures, set
+     at the top of the script; no screw, washer or plug was measured. "Within 3.5 mm of the centre" means
+     under a 7 mm washer.
+   - No pad, no drawn part body and no track lies under a 7 mm washer at any of the four holes.
+   - The optional FTDI header JP1 is the exception, when it is fitted: its footprint draws no body, and
+     the end of a header's plastic body is 2.54 mm from the top left hole's centre (1.27 mm beyond the
+     header's last pin). A screw head wider than 5.08 mm on that hole meets it. Not changed; it is on the
+     README's open list.
+   - Five printed texts lie partly under a washer: "JP1" and "FTDI" at the top left hole, "C4" and "100n"
+     at the top right, "16 MHz" at the bottom right. Left where they are for now; on the same list.
+   - The printed "J3 USB mini-B" and "POWER ONLY" are below the connector, starting 2 mm in from its left
+     side: the board's one via is below the connector's left corner, and no text is printed on the via.
+
+   About the footprints copied from KiCad's libraries:
+   - The resistors' footprint is KiCad's with this board's hole size (0.81 mm; KiCad's 0.7 mm).
+   - Y1's is KiCad's HC49 footprint with its two pads 0.054 mm closer together (4.826 mm, which is
+     0.19 inch) and this board's hole size. "Pin 1 at 0.027" is half of that 0.054 mm: each pad moved
+     by that much towards the other.
+   - Y2's is KiCad's footprint for a small can crystal lying down, with its pads on 0.1 inch (2.54 mm;
+     KiCad's are 1.9 mm apart) and larger pads and holes. The numbers of its two pads are changed over
+     ("pin 1 at 2.22": pin 1 is the pad that was pin 2), so that the can lies to the left of the pads
+     on this board with pin 1 on the lower pad; a crystal has no polarity. The eight drawn lines that
+     showed the two leads are replaced by four that run from the new pads to the can.
+   - JP3's is KiCad's 2x5 header with 1.52 mm pads in place of 1.7 mm: with KiCad's pads, ground tracks
+     that pass pins 2 and 9 would be 0.17 mm from them, under the board's 0.2 mm rule. Pin numbers and
+     places are KiCad's own: pin 1 is the square pad.
+   - JP2's is KiCad's 1x2 header as it comes.
+
+   About KiCad's reports:
+   - Board, 20 warnings "silkscreen over copper": the outlines of the battery holder, the LED and the
+     DS1307 cross their own pads. A board house clips silkscreen off pads. Left as they are.
+   - Schematic, 1 error "power pin not driven": the DS1307's VBAT pin is fed by the coin cell, which the
+     cell's symbol does not mark as a power source. The connection is there (net Net-(BAT1-+)).
+   - Schematic, 11 warnings "label on one pin": spare ATmega pins that carry a name and nothing else
+     (TEMP, POT, A2, A3, LED, SPKR, BLUE, GRN, RED, D12, D13).
+   - Schematic, 16 warnings "wire end not connected": wire stubs 0.08 mm long at ATmega pins. They connect
+     nothing and break nothing; they could be tidied in the drawing.
+
+
+3. Looked at, not measured
+   - The schematic PDF and the layout PDF were exported from the checked files and looked at page by page.
+   - Silkscreen with the parts fitted: on the renders (images/meter-clock-top.png, -angle.png and
+     -angle-ftdi-fitted.png) every reference, value and label is clear of every part's body, with the
+     optional parts off and with them on. The 3D models are KiCad's library models, lined up on each
+     footprint's pads for the picture only. The USB connector's model is KiCad's model of another maker's
+     mini-B socket standing in; it is not the Molex part.
+
+Not done: the pre-order check of the files for a board house (there are none), and anything on hardware.

@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "meter-clock") (type "KiCad") (uri "${KIPRJMOD}/meter-clock.pretty") (options "") (descr "Every footprint on the meter clock board"))
+)

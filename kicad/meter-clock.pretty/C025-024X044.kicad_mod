@@ -1,0 +1,221 @@
+(footprint "C025-024X044"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "CAPACITOR\n\ngrid 2.5 mm, outline 2.4 x 4.4 mm")
+	(property "Reference" "REF**"
+		(at -1.23 4.57 90)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "f22f2217-f23c-47ae-a1e0-9e5c614109cb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left)
+		)
+	)
+	(property "Value" "C025-024X044"
+		(at 0.170001 4.57 90)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "9e0ad1d4-a2a7-4562-a3cb-3512300e6b27")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 180)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2bf782da-c322-48e0-83d3-4cf25977b722")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 180)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "feb1d054-e3c8-41dd-9094-5aa17e01cf12")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.159 0.635)
+		(end -2.159 -0.635)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ea587c16-a70e-4a71-91b9-20e38cb185d9")
+	)
+	(fp_line
+		(start -0.3048 -0.762)
+		(end -0.3048 0.762)
+		(stroke
+			(width 0.3048)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "badca44e-817c-4787-8288-b48f524c8cb5")
+	)
+	(fp_line
+		(start 0.3302 -0.762)
+		(end 0.3302 0.762)
+		(stroke
+			(width 0.3048)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "820a681d-98c6-47dc-8f1e-50795c847ca6")
+	)
+	(fp_line
+		(start 1.651 -1.143)
+		(end -1.651 -1.143)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "530fd51d-04ad-4220-aaa8-92c3ee16cf06")
+	)
+	(fp_line
+		(start 1.651 1.143)
+		(end -1.651 1.143)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cc35eb4f-316e-43d4-a2d8-a7bb32c9ebfc")
+	)
+	(fp_line
+		(start 2.159 0.635)
+		(end 2.159 -0.635)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "33b7047c-14a9-4ca6-a455-2920c4cf9eca")
+	)
+	(fp_arc
+		(start -2.159 -0.635)
+		(mid -2.01021 -0.99421)
+		(end -1.650999 -1.142999)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "36ecb3ef-b8b4-48ed-8ef8-23049a3eae4c")
+	)
+	(fp_arc
+		(start -1.650999 1.142999)
+		(mid -2.01021 0.99421)
+		(end -2.159 0.635)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4bc92d23-630b-42ba-ac1e-6a907aa313a3")
+	)
+	(fp_arc
+		(start 1.651 -1.143)
+		(mid 2.010211 -0.99421)
+		(end 2.159001 -0.634999)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "572d6c8a-d805-4502-9b37-8d2cce27b2f0")
+	)
+	(fp_arc
+		(start 2.159001 0.634999)
+		(mid 2.010211 0.99421)
+		(end 1.651 1.143)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "00309871-5ec8-4a7e-8335-ea154bf9684f")
+	)
+	(fp_line
+		(start -1.27 0)
+		(end -0.3048 0)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "eb7a5784-eef4-4ca9-9198-62f9f7dff8ce")
+	)
+	(fp_line
+		(start 1.27 0)
+		(end 0.3302 0)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "93b3bd46-a157-40b5-9a43-b7d8455df555")
+	)
+	(pad "1" thru_hole roundrect
+		(at -1.27 0)
+		(size 1.4224 1.4224)
+		(drill 0.8128)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.25)
+		(chamfer_ratio 0.2928932188)
+		(chamfer top_left top_right bottom_left bottom_right)
+		(solder_mask_margin 0.0508)
+		(thermal_bridge_angle 0)
+		(uuid "c7916204-7aad-44a3-aa75-01538d963f58")
+	)
+	(pad "2" thru_hole roundrect
+		(at 1.27 0)
+		(size 1.4224 1.4224)
+		(drill 0.8128)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.25)
+		(chamfer_ratio 0.2928932188)
+		(chamfer top_left top_right bottom_left bottom_right)
+		(solder_mask_margin 0.0508)
+		(thermal_bridge_angle 0)
+		(uuid "305e7d4b-fbe5-4346-bbf8-957d753aee8e")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D3.8mm_W2.6mm_P2.50mm.step"
+		(offset
+			(xyz -1.25 0.0000000000000001 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0.0000000000000035)
+		)
+	)
+)

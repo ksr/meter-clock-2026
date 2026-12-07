@@ -1,0 +1,230 @@
+(footprint "Crystal_HC49-4H_Vertical_P4.83mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Meter clock board: KiCad's Crystal:Crystal_HC49-4H_Vertical (CC BY-SA 4.0) with its pads 4.826 mm apart in place of 4.88 mm and 0.8128 mm holes in place of 0.8 mm. KiCad's description: HC-49-4H, Crystal, http://5hertz.com/pdfs/04404_D.pdf")
+	(property "Reference" "REF**"
+		(at 2.44 -3.52 0)
+		(layer "F.SilkS")
+		(uuid "da08ea5b-a09e-4034-94ea-e2a6cd85a54c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Crystal_HC49-4H_Vertical"
+		(at 2.44 3.52 0)
+		(layer "F.Fab")
+		(uuid "42689595-b811-426c-b8ca-1161356ca417")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7c6f6b40-fe9f-427f-9d5b-452dcd27f088")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "45183323-d017-4b45-818b-708d12ebab1e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "KiLib_Generator" "crystal_resonator_oscillator"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "2b102554-5410-41bf-860a-0eac324d10d4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.76 -2.435)
+		(end 5.64 -2.435)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "91722642-0292-4851-a2a4-3bb6912da463")
+	)
+	(fp_line
+		(start 5.64 2.435)
+		(end -0.76 2.435)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5d5d9384-4ba8-40a6-821e-cc02214e3ef1")
+	)
+	(fp_arc
+		(start -0.76 2.435)
+		(mid -3.195 0)
+		(end -0.76 -2.435)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "44f9dc5e-a422-489b-a959-c65bb18b001f")
+	)
+	(fp_arc
+		(start 5.64 -2.435)
+		(mid 8.075 0)
+		(end 5.64 2.435)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "50d52b99-a358-4acc-9e5c-944dfebfaa14")
+	)
+	(fp_line
+		(start -0.76 -2.83)
+		(end 5.64 -2.83)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "1adcdd82-090a-451a-b1ac-c28c710da40c")
+	)
+	(fp_line
+		(start 5.64 2.83)
+		(end -0.76 2.83)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "59b591f0-7cc0-4777-bd01-03f213df5b74")
+	)
+	(fp_arc
+		(start -0.76 2.83)
+		(mid -3.59 0)
+		(end -0.76 -2.83)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "25c50f23-a947-43c0-ad57-90114743dbb4")
+	)
+	(fp_arc
+		(start 5.64 -2.83)
+		(mid 8.47 0)
+		(end 5.64 2.83)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7661a04c-cf70-4409-9f76-63f53c0d2cf2")
+	)
+	(fp_line
+		(start -0.76 -2.325)
+		(end 5.64 -2.325)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f7069027-c40a-4646-aedc-97232b5c2dcc")
+	)
+	(fp_line
+		(start 5.64 2.325)
+		(end -0.76 2.325)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "cb47a345-e4e9-41fc-be40-b91195901a60")
+	)
+	(fp_arc
+		(start -0.76 2.325)
+		(mid -3.085 0)
+		(end -0.76 -2.325)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c53cc923-5233-465c-be09-fb0aa276877f")
+	)
+	(fp_arc
+		(start 5.64 -2.325)
+		(mid 7.965 0)
+		(end 5.64 2.325)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9942fd71-253f-4f2a-b55a-c39ce132c367")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 2.44 0 0)
+		(layer "F.Fab")
+		(uuid "482f9ebe-8e8e-4421-95ff-f5541af49c5e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0.027 0)
+		(size 1.5 1.5)
+		(drill 0.8128)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "0dc7e69c-748b-4fad-ba7d-56acbf77c95f")
+	)
+	(pad "2" thru_hole circle
+		(at 4.853 0)
+		(size 1.5 1.5)
+		(drill 0.8128)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5982d14d-020c-4d65-b9b6-edea4352b2da")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Crystal.3dshapes/Crystal_HC49-4H_Vertical.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

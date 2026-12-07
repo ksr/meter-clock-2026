@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "meter-clock") (type "KiCad") (uri "${KIPRJMOD}/meter-clock.kicad_sym") (options "") (descr "The symbols of the meter clock that are not from KiCad's own library"))
+)
