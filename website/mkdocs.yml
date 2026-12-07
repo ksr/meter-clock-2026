@@ -1,0 +1,80 @@
+# The meter clock's project website: MkDocs 1.6 + Material over the documents stage.py copies from this repository.
+# ./build.sh builds it (website/README.md). The site's address is in mkdocs-publish.yml.
+site_name: Meter clock
+repo_url: https://github.com/ksr/meter-clock-2026
+repo_name: ksr/meter-clock-2026
+edit_uri: ""                       # no "edit this page" pencil: most pages are cut from the README or put together
+site_description: A clock that shows the time on analog panel meters. Its controller board (ATmega328P, DS1307), the drawings, the order of the first boards and the laser-cut cases.
+site_author: Ken Rother
+docs_dir: stage
+site_dir: site
+use_directory_urls: true
+copyright: "Meter clock by Ken Rother — <a href=\"https://cottageworker.com\">cottageworker.com</a>"
+hooks:
+  - hooks.py
+  - lastupdated.py                 # "Last updated <date>" at the foot of every page
+
+theme:
+  name: material
+  custom_dir: overrides           # the cottageworker.com bar at the top of every page
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: amber
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle: {icon: material/brightness-4, name: Light mode}
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.details
+
+nav:
+  - "← cottageworker.com": https://cottageworker.com
+  - Home: index.md
+  - The board:
+      - The board: board.md
+      - Drawings and renders: drawings.md
+      - For the software to come: software.md
+  - The order:
+      - The first order: first-order.md
+      - The order files: order/README.md
+      - Fabricated: kicad/FABRICATED.md
+      - The order's record: order-record.md
+  - The case: case.md
+  - How it was checked: checks.md
+  - The repository:
+      - Files and licence: files.md
+      - Licence: LICENSE.md
+
+# lastupdated.py: what each page that is not a repository file of its own is made from (a file, a folder, or a list;
+# the page carries the date of the latest commit to any of them)
+extra:
+  last_updated_sources:
+    "index.md": ["website/home.md", "README.md"]
+    "board.md": "README.md"
+    "software.md": "README.md"
+    "first-order.md": "README.md"
+    "case.md": ["README.md", "case"]
+    "checks.md": ["README.md", "docs/CHECKS.txt"]
+    "files.md": "README.md"
+    "drawings.md": ["images", "docs/meter-clock-schematic.pdf", "docs/meter-clock-layout.pdf", "docs/meter-clock-usb-1to1.pdf", "kicad/meter-clock-rev-6-a-placement.pdf"]
+    "order-record.md": ["kicad/FABRICATED.md", "kicad/order-2026-12-07-rev6-a"]

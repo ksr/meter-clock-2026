@@ -7,7 +7,7 @@ below.
 |---|---|
 | The board design (the schematic and the board in `kicad/`) and the documents (this repository's README, the files in `docs/`, the renders in `images/`) | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 | The case drawings in `case/` (Ken's own drawings, 2013 to 2016) | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
-| The scripts in `tools/` | [MIT](LICENSES/MIT.txt) |
+| The scripts in `tools/`, and the files in `website/` and `.github/` that build the project website | [MIT](LICENSES/MIT.txt) |
 
 To credit the design or a document under CC BY 4.0: "Meter clock by Ken Rother, cottageworker.com", with a link to
 this repository.

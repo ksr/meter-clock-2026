@@ -67,6 +67,8 @@ on the top side.
 | `tools/make_usb_print.py` | Draws the 1:1 print from the board file |
 | [`case/laser-2-dial/`](case/laser-2-dial/) | The laser-cut case for two meters: two SVG cutting drawings and their SketchUp source (see "The case") |
 | [`case/laser-3-dial/`](case/laser-3-dial/) | The laser-cut case for three meters: two SketchUp drawings |
+| [`website/`](website/README.md) | The project website: the scripts and settings that build it from the documents in this repository. Its `README.md` says what each file is. Not published yet |
+| `.github/workflows/website.yml` | Builds the website on GitHub at every push; publishes it only when that is switched on, which it is not |
 | [`LICENSE.md`](LICENSE.md) | The licence, and which parts are other people's |
 
 The project opens in KiCad 10 as it is; nothing outside this repository is needed except KiCad and its own
@@ -417,8 +419,8 @@ None of this is a test on hardware.
 
 ## Licence
 
-The board design, the case drawings and the documents are Ken Rother's, under CC BY 4.0; the two scripts are
-under the MIT licence.
+The board design, the case drawings and the documents are Ken Rother's, under CC BY 4.0; the scripts in
+`tools/` and the website's files in `website/` are under the MIT licence.
 Some symbols and footprints inside the design are other people's library parts (SparkFun's, Adafruit's and
 KiCad's) and keep their terms.
 [`LICENSE.md`](LICENSE.md) names each one.

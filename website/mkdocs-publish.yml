@@ -1,0 +1,13 @@
+# The settings for a build that will be published: mkdocs.yml plus the site's address and Google Analytics (GA4,
+# the property for cottageworker.com, the same tag as Ken's other project sites). Local previews use mkdocs.yml
+# alone, so looking at the site on this computer is not counted as a visit.
+#   ./build.sh publish
+#
+# THE ADDRESS is set here and nowhere else that the build reads. It is a proposal until Ken confirms the name;
+# website/README.md and the comment at the top of .github/workflows/website.yml mention it too.
+INHERIT: mkdocs.yml
+site_url: https://meterclock.cottageworker.com/
+extra:
+  analytics:
+    provider: google
+    property: G-X7P96DTCNE
