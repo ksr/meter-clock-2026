@@ -4,9 +4,11 @@ A clock that shows the time on analog panel meters. This repository holds its co
 the board layout as a KiCad 10 project, with the documents made from them, and the drawings of the laser-cut
 cases. Software for it is still to come.
 
-**Status, 2026-12-07: a design on paper.** The board has not been built, nothing has been tested on hardware, and
-no files for a board house have been made. Several choices are still open; they are listed under
-"Open before a first order".
+**Status, 2026-12-07: a design on paper, with order files made and not yet cleared for an order.** The board
+has not been built or ordered, and nothing has been tested on hardware. The files for a first order at OSH Park
+are in [`order/`](order/README.md), and the board is held against OSH Park's published limits below. The
+pre-order check does not pass yet, for a reason that lies in the check and not in the board, and several
+choices are still open: both are under "Open before a first order".
 
 ![The board with the standard parts fitted](images/meter-clock-top.png)
 
@@ -41,13 +43,19 @@ on the top side.
 | [`docs/meter-clock-schematic.pdf`](docs/meter-clock-schematic.pdf) | The schematic. JP1, C3 and JP2 are crossed out: that is how KiCad draws a part that is not fitted as standard |
 | [`docs/meter-clock-layout.pdf`](docs/meter-clock-layout.pdf) | The board at 2.5 times size, four pages. 1: the part side (silkscreen and pads). 2: the top copper under the silkscreen. 3: the bottom copper seen through the board. 4: the back as seen with the board turned over |
 | [`docs/meter-clock-parts.csv`](docs/meter-clock-parts.csv) | The parts list as KiCad exports it |
+| [`docs/meter-clock-usb-1to1.pdf`](docs/meter-clock-usb-1to1.pdf) | One page to print at 100 %: the board at 1:1 from the part side, the USB connector's pads with pin 1 marked, and scale bars to check the print with. For laying a real connector on before ordering |
 | [`docs/CHECKS.txt`](docs/CHECKS.txt) | What was checked, how, and every number |
+| [`order/`](order/README.md) | The files for a board house (Gerber and drill files), how they were made, and pictures drawn from them |
+| `kicad/meter-clock-rev-6-a-gerbers.zip` | The order files as one zip: the file to upload |
+| [`kicad/meter-clock-rev-6-a-placement.pdf`](kicad/meter-clock-rev-6-a-placement.pdf) | The placement drawing: outline, silkscreen and pads at 2.5 times size, one page |
+| `kicad/pcb-check.ini` | The board's name, revision and size for the pre-order check |
 | [`images/`](images/) | Renders with the parts fitted: top, at an angle, at an angle with the optional parts on, and the back |
 | `kicad/meter-clock.kicad_pro` | The KiCad 10 project: schematic `meter-clock.kicad_sch`, board `meter-clock.kicad_pcb` |
 | `kicad/meter-clock.kicad_sym` | The project's symbol library: the 7 symbols the schematic uses that are not from KiCad's own libraries |
 | `kicad/meter-clock.pretty/` | The project's footprint library: all 14 footprints on the board, five of them copies of KiCad's (four with this board's hole or pad sizes; [`LICENSE.md`](LICENSE.md) says which) |
 | `tools/make_molex_548190519_footprint.py` | Draws the USB connector's footprint from its drawing's dimensions and checks it |
 | `tools/check_board.py` | Checks the board against the schematic and against what the design is meant to be, and the footprints copied from KiCad against KiCad's own |
+| `tools/make_usb_print.py` | Draws the 1:1 print from the board file |
 | [`case/laser-2-dial/`](case/laser-2-dial/) | The laser-cut case for two meters: two SVG cutting drawings and their SketchUp source (see "The case") |
 | [`case/laser-3-dial/`](case/laser-3-dial/) | The laser-cut case for three meters: two SketchUp drawings |
 | [`LICENSE.md`](LICENSE.md) | The licence, and which parts are other people's |
@@ -174,51 +182,132 @@ the board edge that the drawing keeps clear of copper under the shell. It is the
 
 ## Open before a first order
 
-1. **Board thickness.** The drawing gives the USB connector's contact tails and shell legs as 1.8 mm long
-   (tolerance 0.5 mm). On a 1.6 mm board, which is what the board file says now, the tails come through by about
-   0.2 mm at the nominal length and can end inside the hole. With plated holes that still solders, but the joint
-   cannot be seen standing proud. On a 1.2 mm or 1.0 mm board they come through 0.6 or 0.8 mm; the board is small
-   (69 x 40 mm) and stays stiff, but the side-pressed buttons and the USB plug lever on it more.
-2. **The copper rings at the five USB contacts are 0.20 mm** (Molex's own land: 1.1 mm round a 0.7 mm hole). The
-   lands cannot simply be widened: neighbours in a row are only 0.5 mm apart.
-3. **Hole tolerance.** Molex asks +/- 0.05 mm on the 0.70 mm holes; a board house's tolerance is usually wider.
-   Whether a tail still enters a hole at the small end cannot be told from the drawing; fitting a connector to a
-   first board would tell.
-4. **The shell lands on the part side** (above).
-5. **Which header JP1 is:** right-angle pointing off the board, as rendered, or straight.
-6. **No fuse** on the USB power.
-7. **The case.** The existing meter clock case (the drawings in `case/`) is expected to take this board, because
-   the cut-out in its back panel for the buttons and connectors, about 80 mm, is wider than the board's
-   connector edge, 68.56 mm. This has not been tried, and the mounting holes have not been compared with the
-   drawings.
-8. **Which end of the USB contact row is pin 1.** It decides which contact is 5 V and which is ground. It was
-   established in two ways: from the Molex drawing's recommended layout, with both of its views laid to scale
-   over the footprint, and by comparison with KiCad's own mini-B footprints, which have pin 1 (VBUS) at the same
-   end. Seen from the part side with the opening at the top, VBUS is the right-hand contact and ground the
-   left-hand one. No other check here would catch a mirror-image mistake, so it should be proved with a real
-   connector or a 1:1 print of the layout before a first order.
-9. **The optional FTDI header and the top left mounting hole.** With JP1 fitted, the end of the header's plastic
-   body is 2.54 mm from the hole's centre: a screw head wider than 5.08 mm on the part side meets it (a 6 mm head
-   by 0.46 mm). Without the header there is nothing there.
-10. **Printed text beside three mounting holes.** A 6 mm screw head or a 7 mm washer on the part side would cover
-    part of `JP1` and `FTDI` (top left hole; `JP1` starts 0.13 mm from the hole's edge), of `C4 100n` (top right)
-    and of `16 MHz` (bottom right). Whether they move depends on what goes on the holes on that side.
+A first order is planned at OSH Park, whose 2-layer service makes boards in threes. Three things stand between
+the design and that order: the pre-order check, a real connector laid on the 1:1 print, and the choices listed
+last.
 
-Held against one board house's published limits as an example (JLCPCB's capabilities page for a 2-layer board,
-read on 2026-12-07):
+### The board against OSH Park's limits
 
-| What | On the board | JLCPCB | |
+OSH Park's numbers are from its own pages, read on 2026-12-07; the page is named in each row. The 2-layer
+service is 1.6 mm thick with 1 oz copper, purple mask and a gold (ENIG) finish
+(<https://docs.oshpark.com/services/two-layer/>).
+
+| What | On the board | OSH Park | |
 |---|---|---|---|
-| Copper ring round a plated hole | 0.20 mm at the five USB contacts; 0.25 mm or more everywhere else, the via included | 0.25 mm or more recommended, 0.18 mm the least | close |
-| Board between two holes | 0.74 mm at the USB contacts, the least on the board | 0.45 mm | ok |
-| Plated slot | 0.7 x 1.9 mm, two (shell legs) | 0.5 mm wide or more, length at least twice the width | ok |
-| Hole and slot size tolerance | Molex asks +/- 0.05 mm on 0.70 mm | +0.13 / -0.08 mm | wider than Molex asks |
-| Copper to the board edge | 0.40 mm (shell lands); next 1.0 mm | 0.2 mm | ok |
-| Track and gap | tracks 0.2 mm and wider; gaps 0.2 mm or more | 0.10 / 0.10 mm | ok |
-| Board thickness | 1.6 mm in the file | 0.4 to 2.0 mm in steps, 1.0 and 1.2 among them | see 1 |
+| Track width | 0.2032 mm the narrowest (signals); supply tracks 0.3 to 0.5 mm | 6 mil (0.1524 mm) or more ([two-layer](https://docs.oshpark.com/services/two-layer/)) | ok |
+| Gap between copper | 0.2 mm or more (the board's own rule, and KiCad's check passes it); 0.349 mm between neighbouring USB contact lands | 6 mil (0.1524 mm) or more (same page) | ok |
+| Smallest hole | 0.40 mm (the one via) | 10 mil (0.254 mm) or more (same page) | ok |
+| Copper ring round a plated hole | 0.20 mm at the five USB contacts; 0.25 mm or more everywhere else | 5 mil (0.127 mm) or more (same page) | ok, 0.073 mm to spare |
+| Copper to the board edge | 0.40 mm (the two USB shell lands); the next nearest is 1.0 mm | 15 mil (0.381 mm) kept clear (same page) | ok, with 0.019 mm to spare |
+| Plated slots | two, 0.70 x 1.90 mm, each inside a 1.7 x 2.7 mm land on both sides, 0.80 mm from the edge; given in the drill file | in the drill file; 20 mil (0.508 mm) wide or more; a plated slot needs copper under all of it ([slots](https://docs.oshpark.com/submitting-orders/slots/)) | ok |
+| Hole size tolerance | Molex asks +/- 0.05 mm on the 0.70 mm contact holes | +/- 2.5 mil (0.0635 mm) at most, +/- 1 mil (0.0254 mm) typical ([drill specs](https://docs.oshpark.com/submitting-orders/drill-specs/)) | typical is inside what Molex asks; the worst case is 0.0135 mm outside it |
+| Solder mask between pads | 0.349 mm at the USB contacts, the least on the board | 4 mil (0.1016 mm) or more ([two-layer](https://docs.oshpark.com/services/two-layer/)) | ok |
+| Silkscreen lines | text lines 0.15 mm; part outlines 0.12 mm and wider (0.12 mm is KiCad's standard outline) | 5 mil (0.127 mm) recommended, 3 mil (0.0762 mm) for short lines and text (same page) | text ok; the 0.12 mm outlines are 0.007 mm under the recommended width and above the least |
+| Silkscreen text height | 0.8 mm (14 texts), 0.9 mm (2), 1.0 mm (38) | no figure given on the pages read | not settled by a number |
+| Board thickness | 1.6 mm in the file | 1.6 mm; the only other 2-layer thickness is 0.8 mm, on the 2 oz service ([services](https://docs.oshpark.com/services/)) | see "Still to decide", 1 |
+| Board size | 68.56 x 40.31 mm (2.699 x 1.587 in) | 0.25 in or more a side, up to 16 x 22 in ([board outline](https://docs.oshpark.com/submitting-orders/board-outline/)) | ok |
+| Price | 4.28 square inches | $5 a square inch for three boards, in threes only ([two-layer](https://docs.oshpark.com/services/two-layer/)) | about $21.42 for three, $42.84 for six |
 
-Limits for silkscreen text and for vias were not looked up; the smallest text is 0.8 mm high with a 0.15 mm line,
-and the one via has a 0.4 mm hole in a 0.9 mm pad.
+Not given on the pages read: a tolerance for where the outline is cut, the least board between two holes (0.74 mm
+here, at the USB contacts) and between a hole and the edge (0.61 mm at the two top mounting holes), and how a hole
+is taken as unplated. The last matters for the four mounting holes only, and it shows in OSH Park's preview before
+anything is paid ([`order/README.md`](order/README.md)).
+
+**Settled by these numbers:** the 0.20 mm rings at the USB contacts, the shell lands 0.40 mm from the edge, the
+two plated slots and the track, gap and hole sizes are all within what OSH Park publishes. **Not settled by
+them:** whether a contact tail enters a 0.70 mm hole made at the small end of the tolerance (the first boards
+will tell), and how small silkscreen text may be.
+
+### The order files
+
+They are in [`order/`](order/README.md): a Gerber zip in KiCad's own file names, not the KiCad board file,
+because OSH Park's KiCad page says board files are processed with "currently Kicad 9.x" and this is a KiCad 10
+file (<https://docs.oshpark.com/design-tools/kicad/>). The layers were drawn once from the zip itself and looked
+at ([`order/look/`](order/look/)): the outline is closed and 68.56 x 40.31 mm; the two slots are in the plated
+drill file with copper round them; the four mounting holes are in the unplated file with no copper near; every
+silkscreen text is there and reads the right way round; nothing is mirrored. One thing to know from that look:
+the pads of the two buttons are covered by solder mask on the part side and open on the solder side, as the
+buttons' footprint draws them, so the buttons are soldered from below like every other part here.
+
+### The pre-order check
+
+No cottageworker.com board goes to a board house before `pcb-check` passes on the files that are sent
+(`pcb-check` is not in this repository). Run on 2026-12-07 on the board and the zip, it says **FAIL, do not
+order**, with four failures that are one finding:
+
+- Its first copper proof reads each of the two USB shell slots at one end of the slot instead of its middle, and
+  takes the position of the whole drill file from them. On this board that puts every pin 0.6 mm off, and USB
+  pins 1 and 5, whose lands are small and off-centre, are then reported as joined to nothing. Its second,
+  independent copper proof reads the slots correctly and finds no open and no short; KiCad's own check finds 0
+  unconnected. The two proofs disagreeing, and the damage test that needs them to agree, are the other three
+  failures.
+- In a trial copy of the check with the slot read at its middle, the same board and the same zip pass all of it:
+  no failures. The check itself has to be put right and run again before this counts; the board is not changed
+  for it.
+
+One failure was the board's own and is cured: the schematic's rule check had one error, the clock chip's
+battery pin fed by a coin cell whose symbol did not say it is a power source. The symbol says so now; the board
+file is untouched.
+
+Its warnings, for a look before ordering:
+
+| Warning | What it is |
+|---|---|
+| 11 named nets reach one pin | spare ATmega pins that carry a name and nothing else (TEMP, POT, A2, A3, LED, SPKR, BLUE, GRN, RED, D12, D13) |
+| the name line is 1.00 mm tall | the check asks 1.2 mm for the board's name; see "Still to decide", 2 |
+| the name line "runs under Y2" | it lies inside the clearance margin drawn round the 32 kHz crystal, 0.36 mm below the crystal's can, not under it |
+| `S2`, `UP`, `S3`, `DOWN` across the buttons' outline | the box round each text reaches 0.13 mm into the drawn button body; the letters themselves are clear of it |
+| 4 parts with no body drawn | the battery holder, the FTDI header, the ATmega and the DS1307 have outlines on the silkscreen but none on the drawing layer the check reads |
+| supply track under 0.5 mm | the 5 V supply has pieces 0.3 mm wide where it passes between pins; the whole board draws tens of milliamps |
+
+### A real connector on the 1:1 print
+
+[`docs/meter-clock-usb-1to1.pdf`](docs/meter-clock-usb-1to1.pdf) is the board at 1:1 from the part side, with
+the USB connector's pads, pin 1 marked, and scale bars. Printed at 100 % and checked with a ruler, it takes a
+real Molex 54819-0519: the five tails must fall on the five holes and the two shell tabs on the two slots. It is
+the one check that would catch a mirror-image mistake in the footprint. Which end of the row is pin 1 was
+established from the Molex drawing's recommended layout, with both of its views laid to scale over the
+footprint, and by comparison with KiCad's own mini-B footprints: seen from the part side with the opening at
+the top, 5 V is the right-hand contact and ground the left-hand one.
+
+### Still to decide
+
+Each is as it stands in the board file today, with what changes if it is decided otherwise. None of them is
+decided here.
+
+1. **Board thickness: 1.6 mm.** The connector's contact tails and shell legs are 1.8 mm long (tolerance
+   0.5 mm), so on 1.6 mm they come through by about 0.2 mm and can end inside the hole. With plated holes that
+   still solders, but the joint cannot be seen standing proud. OSH Park's other 2-layer thickness is 0.8 mm, on
+   its 2 oz service: the tails come through 1.0 mm, the board bends more under the side-pressed buttons and the
+   USB plug, and that service takes longer. *If 0.8 mm:* the thickness figure in the board file and the service
+   chosen at the order; no copper moves.
+2. **The name on the silkscreen:** `METER CLOCK rev6-a   cottageworker.com`, 1.0 mm tall, along the bottom
+   edge. *If the wording changes or it is made 1.2 mm tall:* that one text (at 1.2 mm it grows from 33 to about
+   40 mm and still fits between the two bottom holes), and the order files are made again.
+3. **No fuse on the USB power.** *If a fuse is wanted:* a new part in the 5 V track from the USB connector, in
+   the schematic and on the board, next to the connector.
+4. **Printed text beside three mounting holes.** A 6 mm screw head or a 7 mm washer on the part side would
+   cover part of `JP1` and `FTDI` (top left hole; `JP1` starts 0.13 mm from the hole's edge), of `C4 100n`
+   (top right) and of `16 MHz` (bottom right). *If they should be clear:* those four texts move by 1 to 2 mm;
+   no copper moves.
+5. **The optional FTDI header and the top left mounting hole.** With JP1 fitted, the end of the header's
+   plastic body is 2.54 mm from the hole's centre: a screw head wider than 5.08 mm on the part side meets it (a
+   6 mm head by 0.46 mm). Without the header there is nothing there. *If it should clear a 6 mm head:* JP1, its
+   six tracks and its labels move about 1 mm to the right.
+6. **The labels under the USB connector.** `J3 USB mini-B` and `POWER ONLY` begin 2 mm in from the connector's
+   left side, because the board's one via and a top-side track are in the way of moving them further left. *If
+   they should sit centred under the connector:* the via and that track move as well.
+7. **Which header JP1 is:** right-angle pointing off the board, as rendered, or straight. A parts choice;
+   nothing on the board changes.
+8. **The shell lands on the part side.** Each reaches 0.30 mm into the strip at the board edge that Molex's
+   drawing keeps clear of copper under the shell. It is the shell's own copper (ground). *If that strip should
+   be bare:* the two shell pads get a smaller land on the part side, in the footprint and on the board.
+9. **The case.** The existing meter clock case (the drawings in `case/`) is expected to take this board,
+   because the cut-out in its back panel for the buttons and connectors, about 80 mm, is wider than the
+   board's connector edge, 68.56 mm. This has not been tried, and the mounting holes have not been compared
+   with the drawings. *If the holes have to match the case:* the four mounting holes move, and whatever stands
+   near them.
+10. **Three boards or six.** OSH Park's 2-layer service sells in threes.
 
 ## For the software to come
 
@@ -251,8 +340,10 @@ Everything is in [`docs/CHECKS.txt`](docs/CHECKS.txt), with the commands to run 
   and nothing else;
 - KiCad's rule check of the board, with board and schematic compared: 0 errors, 0 unconnected, 0 differences;
   20 warnings where part outlines cross their own pads;
-- KiCad's rule check of the schematic: 28 reports, each kind explained;
-- the silkscreen on renders with the parts fitted.
+- KiCad's rule check of the schematic: no errors; 27 warnings, each kind explained;
+- the silkscreen on renders with the parts fitted;
+- the files for a board house, drawn from the zip itself and looked at, and run through the pre-order check,
+  which does not pass yet (see "Open before a first order").
 
 None of this is a test on hardware.
 

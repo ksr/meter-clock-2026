@@ -536,7 +536,7 @@ if len(sys.argv) > 4:
     print('KiCad %s electrical rule check of the schematic' % d.get('kicad_version', ''))
     v = [x for s in d.get('sheets', []) for x in s.get('violations', [])]
     kinds = collections.Counter((x['severity'], x['type']) for x in v)
-    known = {('error', 'power_pin_not_driven'): 1, ('warning', 'isolated_pin_label'): 11, ('warning', 'unconnected_wire_endpoint'): 16}
+    known = {('warning', 'isolated_pin_label'): 11, ('warning', 'unconnected_wire_endpoint'): 16}
     say(dict(kinds) == known, '%d reports, the ones docs/CHECKS.txt explains: %s'
         % (len(v), ', '.join('%s %s %d' % (s, t, c) for (s, t), c in sorted(kinds.items()))))
 

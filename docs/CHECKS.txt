@@ -1,8 +1,8 @@
 Meter clock: checks of 2026-12-07 (KiCad 10.0.6)
 
-Nothing here is tested on hardware. The board has not been built, and no file for a board house has been made.
-These are checks of the design files, and each can be run again from this repository with KiCad 10 and
-the libraries that come with it.
+Nothing here is tested on hardware. The board has not been built or ordered. Parts 1 to 3 are checks of the
+design files, and each can be run again from this repository with KiCad 10 and the libraries that come with
+it. Part 4 is about the files for a board house, made on the same day.
 
 How to run them again, from the repository's top folder (macOS paths; KiCad 10):
 
@@ -270,7 +270,7 @@ How to run them again, from the repository's top folder (macOS paths; KiCad 10):
      warning silk_over_copper: 20 (BAT1 10, D1 2, U2 8)
 
    KiCad 10.0.6 electrical rule check of the schematic
-     ok    28 reports, the ones docs/CHECKS.txt explains: error power_pin_not_driven 1, warning isolated_pin_label 11, warning unconnected_wire_endpoint 16
+     ok    27 reports, the ones docs/CHECKS.txt explains: warning isolated_pin_label 11, warning unconnected_wire_endpoint 16
 
    RESULT: 0 wrong
 
@@ -307,8 +307,11 @@ How to run them again, from the repository's top folder (macOS paths; KiCad 10):
    About KiCad's reports:
    - Board, 20 warnings "silkscreen over copper": the outlines of the battery holder, the LED and the
      DS1307 cross their own pads. A board house clips silkscreen off pads. Left as they are.
-   - Schematic, 1 error "power pin not driven": the DS1307's VBAT pin is fed by the coin cell, which the
-     cell's symbol does not mark as a power source. The connection is there (net Net-(BAT1-+)).
+   - Schematic, no errors. Until 2026-12-07 there was one, "power pin not driven": the DS1307's VBAT
+     pin is fed by the coin cell, and the cell's symbol did not mark its + pin as a power source. The
+     symbol's + pin is a power output now (one of its two + pins: two outputs on one net would be an
+     error of their own). Nothing else changed: the same parts, nets and pins, and the board file is
+     untouched.
    - Schematic, 11 warnings "label on one pin": spare ATmega pins that carry a name and nothing else
      (TEMP, POT, A2, A3, LED, SPKR, BLUE, GRN, RED, D12, D13).
    - Schematic, 16 warnings "wire end not connected": wire stubs 0.08 mm long at ATmega pins. They connect
@@ -323,4 +326,48 @@ How to run them again, from the repository's top folder (macOS paths; KiCad 10):
      footprint's pads for the picture only. The USB connector's model is KiCad's model of another maker's
      mini-B socket standing in; it is not the Molex part.
 
-Not done: the pre-order check of the files for a board house (there are none), and anything on hardware.
+4. The files for a board house (kicad/meter-clock-rev-6-a-gerbers.zip; order/README.md says how they
+   were made and why in this form)
+
+   Looked at, from the zip alone (the pictures in order/look/ are drawn from the zip's files, not from the
+   board file):
+     ok    outline: 4 strokes, every corner met by exactly two; 68.560 x 40.310 mm
+     ok    plated drill file: 97 holes, the two USB shell slots among them, each from 39.16 to 37.96 mm
+           up the board (0.70 mm tool, so 0.70 x 1.90 mm), each inside its land on both copper layers
+     ok    unplated drill file: 4 holes of 3.20 mm, the mounting holes; no copper near them
+     ok    top silkscreen: every reference, value and label is there and reads left to right in the view
+           from the part side; the bottom silkscreen file is empty, as the board is
+     ok    both solder masks open every pad that is soldered, on the solder side. On the part side the
+           eight pads of the two buttons are covered but for a thin ring at the hole: the buttons'
+           footprint draws them so, and they are soldered from below
+     ok    nothing mirrored: JP1 at the left, the USB slots at the right, as on the board
+
+   The pre-order check (pcb-check, not in this repository), run on the board and the zip, 2 layers:
+     RESULT: FAIL - do not order. Four FAIL lines, one finding, and it lies in the check:
+       FAIL  COPPER       OPEN in the gerbers: VCC, 1 separate pieces (J3.1)
+       FAIL  COPPER       OPEN in the gerbers: GND, 1 separate pieces (J3.5)
+       FAIL  INDEPENDENT  differs from COPPER on open nets: COPPER ['GND', 'VCC'], independent []
+       FAIL  DAMAGE       not proved: the undamaged files are not clean
+     The first copper proof takes a slot in the drill file at its starting end, not its middle, and finds
+     where the drill file lies against the board from the plated hole highest up the board. Here those
+     are the two slots, so every pin is looked for 0.60 mm too high (half the slot's 1.20 mm travel). USB
+     pins 1 and 5 have lands of 1.1 x 1.65 mm that lie off-centre from their holes, and 0.60 mm off they
+     are missed. The second, independent proof reads the slots as slots: 97 plated and 4 unplated holes,
+     96 pads, 32 nets, no shorts or opens. KiCad's own check: 0 unconnected.
+     In a trial copy of the check, changed only to take a slot at its middle, the same board and zip give
+     no failures: COPPER, INDEPENDENT and DAMAGE (10 faults planted, 10 noticed) all pass. That is a
+     trial, not the check: it counts when pcb-check itself is put right and run again.
+     Everything else passes: layers, ERC, DRC, parity, the zip fresh from the board, the netlist proof
+     (21 of 21 net groups), bypass capacitors on 2.54 mm, supply names, the power LED, polarity, the
+     parts list, footprints, fit, the outline, the drill files, one revision everywhere (6-A).
+     Warnings (six once the files are committed): 11 named nets on one pin; the name line 1.00 mm tall;
+     the name line inside the clearance margin of Y2 (0.36 mm below its can, not under it); the boxes of
+     S2, UP, S3 and DOWN 0.13 mm into the drawn button bodies; four parts with no body on the drawing
+     layer (BAT1, JP1, U1, U2); 5 V track pieces 0.30 mm wide.
+
+   The 1:1 print (docs/meter-clock-usb-1to1.pdf, made by tools/make_usb_print.py from the board file):
+   US Letter, to be printed at 100 %; the board outline on it is 68.56 x 40.31 mm and the scale bars
+   are 50 mm and 2 inches by construction. Whether a given printer keeps the scale is what the bars are
+   for.
+
+Not done: laying a real connector on the print, a pre-order check that passes, and anything on hardware.
