@@ -9,7 +9,7 @@ site_author: Ken Rother
 docs_dir: stage
 site_dir: site
 use_directory_urls: true
-copyright: "Meter clock by Ken Rother — <a href=\"https://cottageworker.com\">cottageworker.com</a>"
+copyright: "Meter clock by Ken Rother — <a href=\"https://cottageworker.com\">cottageworker.com</a> · Email ken at cottage worker dot com"
 hooks:
   - hooks.py
   - lastupdated.py                 # "Last updated <date>" at the foot of every page
