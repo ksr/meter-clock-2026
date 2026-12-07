@@ -6,8 +6,8 @@ readable view of them, with navigation and search. Nothing is written twice: the
 documents, copied or cut up when the site is built, so a fact is changed in the README (or the document it is in)
 and the site follows.
 
-**Not published yet.** The address proposed for it is `https://meterclock.cottageworker.com`; it is a setting in
-`mkdocs-publish.yml`, and the name is not confirmed.
+**Not published yet.** Its address is to be `https://meterclock.cottageworker.com` (Ken, 2026-12-07); it is a
+setting in `mkdocs-publish.yml`.
 
 | File | What |
 |---|---|

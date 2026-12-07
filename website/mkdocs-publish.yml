@@ -3,8 +3,8 @@
 # alone, so looking at the site on this computer is not counted as a visit.
 #   ./build.sh publish
 #
-# THE ADDRESS is set here and nowhere else that the build reads. It is a proposal until Ken confirms the name;
-# website/README.md and the comment at the top of .github/workflows/website.yml mention it too.
+# THE ADDRESS is set here and nowhere else that the build reads: meterclock.cottageworker.com, the name Ken chose
+# on 2026-12-07. website/README.md names it too.
 INHERIT: mkdocs.yml
 site_url: https://meterclock.cottageworker.com/
 extra:
