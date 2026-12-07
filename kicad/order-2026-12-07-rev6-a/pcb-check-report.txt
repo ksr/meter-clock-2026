@@ -1,0 +1,48 @@
+PASS  LAYERS      ordering 2, board has 2 copper layers ['F.Cu', 'B.Cu'], zip has 2 copper files
+PASS  ERC         0 errors, 27 warnings 
+PASS  DRC         0 errors , 20 warnings (silkscreen notes are warnings)
+PASS  UNCONNECTED 0
+PASS  PARITY      0 board/schematic differences in nets or parts
+PASS  FRESH ZIP   every file matches the board
+PASS  ZIP CONTENT copper layers, nets per layer, routed nets and holes read back from the zip
+PASS  BYPASS CAPS all 0.1 uF at 2.54 mm
+PASS  NETLIST     identical net groups: 21 of 21; RESULT: MATCH
+PASS  PICTURES    look at each by eye: check-meter-clock-B_Cu.png, check-meter-clock-F_Cu.png
+
+RESULT: PASS - now look at the pictures, check the fab's gerber viewer and order 2 layers
+PASS  COPPER       2 layers, 97 plated holes and 96 pads rebuilt from the gerbers: 32 nets, no shorts or opens, against the schematic
+PASS  DESIGN       21 parts, 41 nets: rails fed, every power pin on a rail, no inputs floating, no output fights, 3 caps for 2 ICs
+PASS  SUPPLY       one name for each rail
+WARN  ONE-PIN NETS 11 named nets reach one pin: A2, A3, BLUE, D12, D13, GRN, LED, POT, RED, SPKR, TEMP
+WARN  NAME + REV   'METER CLOCK rev6-a   cottageworker.com' is 1.00 mm tall, stroke 0.15: small to read
+WARN  NAME + REV   'METER CLOCK rev6-a   cottageworker.com' runs under Y2
+PASS  URL          cottageworker.com
+PASS  POWER LED    D1 through R2
+WARN  LABELS       4 labels inside or across a part's outline, hidden when fitted: S2 ref under S2; S2 value under S2; S3 ref under S3; S3 value under S3
+WARN  BODIES       4 parts with no body drawn on the fab layer, so what they cover is not known: BAT1 CR1220-THM (its courtyard stands in, 18.8 mm beyond the pads' centres); JP1 FTDI_DEVICE_SIDE (its courtyard stands in, 35.6 mm beyond the pads' centres); U1 DIL28-3 (its courtyard stands in, 25.4 mm beyond the pads' centres); U2 DIL08 (its courtyard stands in, 33.0 mm beyond the pads' centres)
+PASS  POLARITY     LEDs and polarised capacitors the right way round
+PASS  THERMALS     reliefs on the planes
+WARN  POWER TRACKS no plane, and tracks under 0.50 mm: VCC 0.30
+PASS  FAB LIMITS   track 0.203, hole 0.400, ring 0.200
+PASS  COMMITTED    the board, its zip and the files beside it are as committed, 3bab7cf
+PASS  ONE REV      6-A, in pcb-check.ini, the job file, the schematic, the zip's name
+PASS  PARTS LIST   21 parts of 17 kinds, and 0 sockets
+PASS  ORDERED      not ordered before
+PASS  FOOTPRINTS   every chip's pins and width as the real part's
+PASS  FIT          68.6 x 40.4 mm, 4 mounting holes
+PASS  PLUG EDGE    no right-angle DIN 41612 connector
+PASS  SOURCING     no part in the table of 12 obsolete or hard-to-find kinds (as of 2026-11-22)
+PASS  LAYOUT       no bus connector along one edge, so no front edge to check
+PASS  DRAWING      landscape sheet, as the board
+PASS  BUS PINS     no bus connector to check
+PASS  LAYER ORDER  2 copper layers in order, by name, by content and in the job file
+PASS  OUTLINE      closed, 68.6 x 40.3 mm
+PASS  DRILL FILES  97 plated holes, 4 not plated, in a file of their own, all on the board
+PASS  INDEPENDENT  2 layers, 97 plated and 4 unplated holes, 96 pads, 32 nets: no shorts or opens, as COPPER; two methods agree
+PASS  DAMAGE       10 faults in copies of the zip: the independent check noticed 10 of 10, COPPER 6 of the 6 that change a connection; 4 seen by the independent check only: swap, swap-relabelled, no-pad-copper-F_Cu, no-pad-copper-B_Cu; 4 not applicable: no-pad-hole, plane-short-F_Cu, plane-short-B_Cu, plane-open; 13 s
+NOTE  DAMAGE       not applicable: a pad's hole missing: no pad has tracks of two layers meeting in it
+NOTE  DAMAGE       not applicable: the copper area on F.Cu shorted at an antipad: no copper area on this layer
+NOTE  DAMAGE       not applicable: the copper area on B.Cu shorted at an antipad: no copper area on this layer
+NOTE  DAMAGE       not applicable: a pad's joint to its plane cut: no copper areas
+
+RESULT: no failures, 6 warning(s). Work files: [the path of a temporary folder on the computer that ran the check: taken out, see NOTE.txt]

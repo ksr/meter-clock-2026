@@ -4,12 +4,17 @@ A clock that shows the time on analog panel meters. This repository holds its co
 the board layout as a KiCad 10 project, with the documents made from them, and the drawings of the laser-cut
 cases. Software for it is still to come.
 
-**Status, 2026-12-07: a design on paper, with order files made; nothing is ordered.** The board has not been
-built, and nothing has been tested on hardware. The files for a first order at OSH Park are in
-[`order/`](order/README.md), and the board is held against OSH Park's published limits below. The pre-order
-check passes on those files with six warnings. Decided on 2026-12-07: the board goes to OSH Park as it stands,
-three boards. Placing the order is still to be done. What is left open is not a change to the board: the optional
-header, the screws at one hole, and the case. All of it is under "Open before a first order".
+**Status, 2026-12-07: ordered, not yet received.** Three bare boards of rev6-a were ordered at OSH Park on
+2026-12-07, one set of three. The boards have not been received, nothing has been built, and nothing has been
+tested on hardware. The files the order was made from are in [`order/`](order/README.md), the record of the
+order is in [`kicad/order-2026-12-07-rev6-a/`](kicad/order-2026-12-07-rev6-a/NOTE.txt) and
+[`kicad/FABRICATED.md`](kicad/FABRICATED.md), and the board is held against OSH Park's published limits below.
+The pre-order check passes on those files with six warnings.
+
+**rev6-a is now an ordered board and is not changed.** Its board file, its schematic, its Gerber files and the
+order zip stay as they are; a change to the design is a new revision with a new letter. What is left open is not
+a change to the board: the optional header, the screws at one hole, the case, and a real connector tried on the
+1:1 print or on the first bare board. All of it is under "The first order".
 
 ![The board with the standard parts fitted](images/meter-clock-top.png)
 
@@ -44,10 +49,13 @@ on the top side.
 | [`docs/meter-clock-schematic.pdf`](docs/meter-clock-schematic.pdf) | The schematic. JP1, C3 and JP2 are crossed out: that is how KiCad draws a part that is not fitted as standard |
 | [`docs/meter-clock-layout.pdf`](docs/meter-clock-layout.pdf) | The board at 2.5 times size, four pages. 1: the part side (silkscreen and pads). 2: the top copper under the silkscreen. 3: the bottom copper seen through the board. 4: the back as seen with the board turned over |
 | [`docs/meter-clock-parts.csv`](docs/meter-clock-parts.csv) | The parts list as KiCad exports it |
-| [`docs/meter-clock-usb-1to1.pdf`](docs/meter-clock-usb-1to1.pdf) | One page to print at 100 %: the board at 1:1 from the part side, the USB connector's pads with pin 1 marked, and scale bars to check the print with. For laying a real connector on before ordering |
+| [`docs/meter-clock-usb-1to1.pdf`](docs/meter-clock-usb-1to1.pdf) | One page to print at 100 %: the board at 1:1 from the part side, the USB connector's pads with pin 1 marked, and scale bars to check the print with. For laying a real connector on before one is soldered |
 | [`docs/CHECKS.txt`](docs/CHECKS.txt) | What was checked, how, and every number |
 | [`order/`](order/README.md) | The files for a board house (Gerber and drill files), how they were made, and pictures drawn from them |
-| `kicad/meter-clock-rev-6-a-gerbers.zip` | The order files as one zip: the file to upload |
+| `kicad/meter-clock-rev-6-a-gerbers.zip` | The order files as one zip: the file the order of 2026-12-07 was made from |
+| [`kicad/meter-clock-rev-6-a-schematic.pdf`](kicad/meter-clock-rev-6-a-schematic.pdf) | The schematic again, beside the board: the same drawing as the one in `docs/`, kept here so the record of the order holds the schematic that matches it |
+| [`kicad/order-2026-12-07-rev6-a/`](kicad/order-2026-12-07-rev6-a/NOTE.txt) | The record of the order of 2026-12-07: the zip, the schematic and placement drawings, the parts list and the pre-order check's report. Its `NOTE.txt` says what is in it |
+| [`kicad/FABRICATED.md`](kicad/FABRICATED.md) | One line for each order: the date, the revision, the zip's SHA-256 and the board house |
 | [`kicad/meter-clock-rev-6-a-placement.pdf`](kicad/meter-clock-rev-6-a-placement.pdf) | The placement drawing: outline, silkscreen and pads at 2.5 times size, one page |
 | `kicad/pcb-check.ini` | The board's name, revision and size for the pre-order check |
 | [`images/`](images/) | Renders with the parts fitted: top, at an angle, at an angle with the optional parts on, and the back |
@@ -126,7 +134,7 @@ The numbers are in [`docs/CHECKS.txt`](docs/CHECKS.txt).
   from the screw head and 1.16 mm from the washer.
 - **Round the four mounting holes** no pad and no track lies within 3.5 mm of a hole's centre, on either side,
   so a 7 mm washer or stand-off sits on bare board. Two things do come closer: the optional FTDI header, when it
-  is fitted, and some printed text (both under "Open before a first order").
+  is fitted, and some printed text (both under "The first order").
 - **Two copper layers, plated holes, no copper fill on either side.**
 - **Nearly everything is on the bottom.** The top side carries two tracks and nothing else, both for the jumper:
   the FTDI header's 5 V pin to JP2 (15 mm) and JP2 on to the board's 5 V (31 mm), which ends in the board's one
@@ -216,12 +224,30 @@ One thing the footprint does that the drawing does not show: the two shell lands
 because that is how a plated through-hole pad is made. On the part side each reaches 0.30 mm into the strip at
 the board edge that the drawing keeps clear of copper under the shell. It is the shell's own copper (ground).
 
-## Open before a first order
+## The first order
 
-A first order is planned at OSH Park, whose 2-layer service makes boards in threes. The pre-order check
-passes, and it is decided (2026-12-07, under "Decided" below) that the board and the order zip go to OSH Park
-as they stand, one set of three boards. **The order itself has not been placed.** What is still open, under
-"Still to decide", changes nothing on the board.
+### Ordered, 2026-12-07
+
+The first order of this board was placed at OSH Park on 2026-12-07 by Ken Rother: **one set of three bare
+boards of rev6-a.**
+
+- **What was ordered:** the board as it stands, from the order zip `kicad/meter-clock-rev-6-a-gerbers.zip`,
+  SHA-256 `09403556fc5a77d184102a6db816aa145bda848c341a464f18073c5d41a53594`.
+- **The service:** as decided, OSH Park's 2-layer service at 1.6 mm, which sells boards in threes. What was
+  picked on OSH Park's site is not recorded here, and neither is the order number yet.
+- **Before it:** the pre-order check passed with no failures and six warnings, and the decision was to order
+  the board with no changes ("Decided", below).
+- **The record:** [`kicad/FABRICATED.md`](kicad/FABRICATED.md) has the order's line, and
+  [`kicad/order-2026-12-07-rev6-a/`](kicad/order-2026-12-07-rev6-a/NOTE.txt) holds the zip, the schematic and
+  placement drawings that match it, the parts list and the check's report.
+- **Where it stands:** the boards have not been received. Nothing is built and nothing is tested on hardware.
+
+**From the order on, rev6-a is not changed.** The board file `kicad/meter-clock.kicad_pcb`, the schematic, the
+Gerber files in `order/gerbers/` and the zip stay as they are, so that the files here are the boards that
+come back. Any change to the design is a new revision with a new letter.
+
+What is still open, under "Still to decide", changes nothing on the board. The rest of this section is what
+was looked at and decided before the order.
 
 ### The board against OSH Park's limits
 
@@ -308,15 +334,15 @@ established from the Molex drawing's recommended layout, with both of its views 
 footprint, and by comparison with KiCad's own mini-B footprints: seen from the part side with the opening at
 the top, 5 V is the right-hand contact and ground the left-hand one.
 
-No connector has been laid on the print yet. The order does not wait for it (that too follows from "order as
+No connector has been laid on the print yet. The order did not wait for it (that too followed from "order as
 it stands"), so the print, or the first bare board, is where a connector is tried before one is soldered.
 
 ### Decided
 
-- **The board is to be ordered as it stands** (Ken, 2026-12-07). Asked "Order the meter clock board as it stands,
-  with no changes?", the answer was "Yes, as is". The board file and the order zip (SHA-256 beginning
-  `09403556`) go to OSH Park unchanged. What follows from that, for this order and not as a rule for a later
-  revision:
+- **The board is ordered as it stands** (Ken, 2026-12-07). Asked "Order the meter clock board as it stands,
+  with no changes?", the answer was "Yes, as is", and the order was placed the same day ("Ordered, 2026-12-07",
+  above) with the board file and the order zip (SHA-256 beginning `09403556`) unchanged. What followed from
+  that, for this order and not as a rule for a later revision:
   - **Thickness 1.6 mm**, as in the file. The connector's contact tails and shell legs are 1.8 mm long
     (tolerance 0.5 mm), so they come through by about 0.2 mm and can end inside the hole. With plated holes
     that still solders, but the joint cannot be seen standing proud.
@@ -333,13 +359,13 @@ it stands"), so the print, or the first bare board, is where a connector is trie
   - **The shell lands stay on both sides.** On the part side each reaches 0.30 mm into the strip at the board
     edge that Molex's drawing keeps clear of copper under the shell. It is the shell's own copper (ground).
   - **The pre-order check's six warnings are accepted** as listed above.
-  - **The order does not wait for a connector to be laid on the 1:1 print.**
+  - **The order did not wait for a connector to be laid on the 1:1 print.**
 - **Three boards in this order** (Ken, 2026-12-07): one set of three at OSH Park, whose 2-layer service sells in
   threes. Nothing on the board changes with the count.
 
 ### Still to decide
 
-None of these changes the board, so none of them holds up the order.
+None of these changes the board, so none of them held up the order, and none of them needs a new revision.
 
 1. **The optional FTDI header JP1:** whether it is fitted, and which kind: right-angle pointing off the board,
    as rendered, or straight. A parts choice.
@@ -385,7 +411,7 @@ Everything is in [`docs/CHECKS.txt`](docs/CHECKS.txt), with the commands to run 
 - KiCad's rule check of the schematic: no errors; 27 warnings, each kind explained;
 - the silkscreen on renders with the parts fitted;
 - the files for a board house, drawn from the zip itself and looked at, and run through the pre-order check:
-  no failures, six warnings (see "Open before a first order").
+  no failures, six warnings (see "The first order").
 
 None of this is a test on hardware.
 

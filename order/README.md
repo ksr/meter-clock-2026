@@ -1,23 +1,30 @@
 # Order files: meter clock rev6-a
 
-**Nothing has been ordered.** These are the files a board house is sent, made on 2026-12-07 for a first order
-of the 2-layer board at OSH Park.
+**Ordered on 2026-12-07 at OSH Park: one set of three bare boards.** The boards have not been received.
+Nothing is built and nothing is tested on hardware. These are the files the order was made from, made on
+2026-12-07 for a first order of the 2-layer board at OSH Park.
 
-**Decided, 2026-12-07 (Ken): the board is to be ordered as it stands, "Yes, as is".** The zip named below goes to OSH
-Park unchanged, at 1.6 mm, one set of three boards. Placing the order is still to be done.
+**Decided, 2026-12-07 (Ken): the board is ordered as it stands, "Yes, as is".** The order was placed the same day,
+by Ken Rother, from the zip named below, unchanged; as decided, at 1.6 mm on the 2-layer service, one set of three
+boards. What was picked on OSH Park's site is not recorded here, and neither is the order number yet.
+
+**From the order on, rev6-a is not changed.** The board file, the schematic, the files in `gerbers/` and the zip
+stay as they are; a change to the design is a new revision with a new letter. The record of the order is in
+[`../kicad/order-2026-12-07-rev6-a/`](../kicad/order-2026-12-07-rev6-a/NOTE.txt) (the zip, the drawings that
+match it, the parts list and the check's report) and in [`../kicad/FABRICATED.md`](../kicad/FABRICATED.md).
 
 The pre-order check (`pcb-check` at its commit `a59bad9`, run 2026-12-07 on the board file and this zip) says
 PASS: no failures, six warnings. The warnings are: 11 named nets that reach one pin; the name line 1.00 mm
 tall; the name line inside the margin round Y2; the reference and value of S2 and S3 inside the buttons'
 outline; BAT1, JP1, U1 and U2 with no body drawn; VCC tracks of 0.30 mm with no plane. They are accepted for
 this order with the decision above. What each one is, what the decision settles and what is still open (none
-of it a change to the board) is in the main [README](../README.md) under "Open before a first order".
+of it a change to the board) is in the main [README](../README.md) under "The first order".
 
 ## What is here
 
 | File | What it is |
 |---|---|
-| [`../kicad/meter-clock-rev-6-a-gerbers.zip`](../kicad/meter-clock-rev-6-a-gerbers.zip) | **The file to upload.** It lies beside the board file because the pre-order check only takes a zip there |
+| [`../kicad/meter-clock-rev-6-a-gerbers.zip`](../kicad/meter-clock-rev-6-a-gerbers.zip) | **The file the order was made from.** It lies beside the board file because the pre-order check only takes a zip there |
 | `gerbers/` | The same ten files, unpacked, to look at: byte for byte what is in the zip |
 | [`look/`](look/) | Pictures drawn from the zip's own files, not from the board file: `top.png` (top copper, silkscreen, holes), `bottom.png` (bottom copper seen through the board), `mask-top.png`, `mask-bottom.png`, `holes.png` (plated holes blue, unplated magenta) |
 
@@ -76,6 +83,9 @@ nothing else.
 
 ## At OSH Park: what to look at in the preview before paying
 
+This list was written before the order. Whether each point was looked at in OSH Park's preview when the order
+was placed is not recorded here. The same five points can be checked on the bare boards when they come.
+
 OSH Park shows each layer after the upload. Check there:
 
 1. the board is 68.56 x 40.31 mm (2.699 x 1.587 inches);
@@ -85,4 +95,4 @@ OSH Park shows each layer after the upload. Check there:
    the right way round on the top view;
 5. the service is the 2-layer one at 1.6 mm.
 
-OSH Park sells this service in threes. This order is one set of three boards (decided 2026-12-07).
+OSH Park sells this service in threes. This order is one set of three boards (decided and ordered 2026-12-07).

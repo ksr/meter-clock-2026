@@ -1,8 +1,9 @@
 Meter clock: checks of 2026-12-07 (KiCad 10.0.6)
 
-Nothing here is tested on hardware. The board has not been built or ordered. Parts 1 to 3 are checks of the
-design files, and each can be run again from this repository with KiCad 10 and the libraries that come with
-it. Part 4 is about the files for a board house, made on the same day.
+Nothing here is tested on hardware. Three bare boards of rev6-a were ordered at OSH Park on 2026-12-07;
+they have not been received and nothing has been built. Parts 1 to 3 are checks of the design files, and
+each can be run again from this repository with KiCad 10 and the libraries that come with it. Part 4 is
+about the files for a board house, made on the same day, and the order made from them.
 
 How to run them again, from the repository's top folder (macOS paths; KiCad 10):
 
@@ -386,4 +387,26 @@ How to run them again, from the repository's top folder (macOS paths; KiCad 10):
    are 50 mm and 2 inches by construction. Whether a given printer keeps the scale is what the bars are
    for.
 
-Not done: laying a real connector on the print, an order, and anything on hardware.
+   The order (2026-12-07): one set of three bare boards of rev6-a, ordered at OSH Park by Ken Rother
+   from the zip above (SHA-256 09403556fc5a77d184102a6db816aa145bda848c341a464f18073c5d41a53594). As
+   decided: the board as it stands, the 2-layer service at 1.6 mm. What was picked on OSH Park's site
+   and the order number are not recorded here.
+     After the order was placed, the pre-order check was run once more on the same board and zip (the
+     same pcb-check, a59bad9; this repository at 3bab7cf, which adds the schematic as a PDF beside the
+     board and changes no design file), this time with its archive step. Result as before:
+     "no failures, 6 warning(s)", the same six warnings, and
+       PASS  COMMITTED    the board, its zip and the files beside it are as committed, 3bab7cf
+       PASS  ORDERED      not ordered before
+     The archive step made kicad/order-2026-12-07-rev6-a/ (the zip, byte for byte; the schematic and
+     placement PDFs; the parts list; the check's report) and wrote the order's line in
+     kicad/FABRICATED.md:
+       | 2026-12-07 | 6-a | 3bab7cfcca20 | `09403556fc5a77d184102a6db816aa145bda848c341a464f18073c5d41a53594` | OSH Park |  | `order-2026-12-07-rev6-a` |
+     (the commit in that line is the repository when the record was made; the empty column is the
+     order number). One change was made by hand to the stored report: its last line ended with the
+     path of a temporary folder on the computer that ran the check, and that path was replaced by
+     words saying so. NOTE.txt in that folder says exactly what was changed.
+     From the order on, rev6-a is not changed: the board file, the schematic, the Gerbers and the zip
+     stay as they are, and a change to the design is a new revision with a new letter.
+
+Not done: laying a real connector on the print (now to be tried on the print or on the first bare
+board), and anything on hardware. The boards are ordered, not received; nothing is built.

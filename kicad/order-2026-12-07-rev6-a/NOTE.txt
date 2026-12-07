@@ -1,0 +1,32 @@
+About this folder
+=================
+
+This folder is the record of the order of the meter clock board rev6-a: three boards, ordered
+at OSH Park on 2026-12-07. It was made by the pre-order check (pcb-check --archive) on that day.
+
+What is here
+
+  meter-clock-rev-6-a-gerbers.zip      the file that was made for the board house, byte for byte
+                                       (SHA-256 09403556fc5a77d184102a6db816aa145bda848c341a464f18073c5d41a53594)
+  meter-clock-rev-6-a-schematic.pdf    the schematic that matches it
+  meter-clock-rev-6-a-placement.pdf    where the parts go
+  parts-list.txt                       the parts, counted from the board file
+  pcb-check-report.txt                 what the pre-order check printed: no failures, six warnings
+  NOTE.txt                             this note; written by hand, not by the check
+
+One change to the check's report
+
+pcb-check-report.txt is what the check printed, with one change. Its last line (line 48) ended
+with the path of a temporary folder on the computer that ran the check, where the check keeps
+its work files while it runs. That path says nothing about the board and is of no use to anybody
+else, and this repository is public, so the path was taken out and these words put in its place:
+
+  [the path of a temporary folder on the computer that ran the check: taken out, see NOTE.txt]
+
+Nothing else in the report was changed: the other 47 lines, and the rest of line 48, are as
+the check wrote them.
+
+What this folder does not say
+
+It records what was made for the order and that the check passed. The order number is not here
+yet. The boards are not received, nothing is built and nothing is tested on hardware.
