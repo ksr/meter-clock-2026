@@ -1,8 +1,14 @@
 # Order files: meter clock rev6-a
 
 **Nothing has been ordered.** These are the files a board house is sent, made on 2026-12-07 for a first order
-of the 2-layer board at OSH Park. Whether the board is ready for that order is in the main
-[README](../README.md) under "Before a first order".
+of the 2-layer board at OSH Park.
+
+The pre-order check (`pcb-check` at its commit `a59bad9`, run 2026-12-07 on the board file and this zip) says
+PASS: no failures, six warnings. The warnings are: 11 named nets that reach one pin; the name line 1.00 mm
+tall; the name line inside the margin round Y2; the reference and value of S2 and S3 inside the buttons'
+outline; BAT1, JP1, U1 and U2 with no body drawn; VCC tracks of 0.30 mm with no plane. What each one is, and
+what else is still open before an order (nine choices, and a real connector laid on the 1:1 print), is in the
+main [README](../README.md) under "Open before a first order".
 
 ## What is here
 

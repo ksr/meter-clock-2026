@@ -4,11 +4,12 @@ A clock that shows the time on analog panel meters. This repository holds its co
 the board layout as a KiCad 10 project, with the documents made from them, and the drawings of the laser-cut
 cases. Software for it is still to come.
 
-**Status, 2026-12-07: a design on paper, with order files made and not yet cleared for an order.** The board
-has not been built or ordered, and nothing has been tested on hardware. The files for a first order at OSH Park
-are in [`order/`](order/README.md), and the board is held against OSH Park's published limits below. The
-pre-order check does not pass yet, for a reason that lies in the check and not in the board, and several
-choices are still open: both are under "Open before a first order".
+**Status, 2026-12-07: a design on paper, with order files made; nothing is ordered.** The board has not been
+built, and nothing has been tested on hardware. The files for a first order at OSH Park are in
+[`order/`](order/README.md), and the board is held against OSH Park's published limits below. The pre-order
+check passes on those files with six warnings. Still open: the six warnings wait for a look, nine choices are
+undecided, and a real connector has not been laid on the 1:1 print. All of it is under "Open before a first
+order".
 
 ![The board with the standard parts fitted](images/meter-clock-top.png)
 
@@ -183,8 +184,9 @@ the board edge that the drawing keeps clear of copper under the shell. It is the
 ## Open before a first order
 
 A first order is planned at OSH Park, whose 2-layer service makes boards in threes: one set of three boards
-(decided 2026-12-07). Three things stand between the design and that order: the pre-order check, a real
-connector laid on the 1:1 print, and the choices listed under "Still to decide".
+(decided 2026-12-07). The pre-order check passes. What stands between the design and that order: a look at
+the check's six warnings, a real connector laid on the 1:1 print, and the choices listed under "Still to
+decide".
 
 ### The board against OSH Park's limits
 
@@ -232,33 +234,34 @@ buttons' footprint draws them, so the buttons are soldered from below like every
 ### The pre-order check
 
 No cottageworker.com board goes to a board house before `pcb-check` passes on the files that are sent
-(`pcb-check` is not in this repository). Run on 2026-12-07 on the board and the zip, it says **FAIL, do not
-order**, with four failures that are one finding:
+(`pcb-check` is not in this repository). Run on 2026-12-07 on the board and the zip, with `pcb-check` at its
+commit `a59bad9`: **PASS, no failures, six warnings.**
 
-- Its first copper proof reads each of the two USB shell slots at one end of the slot instead of its middle, and
-  takes the position of the whole drill file from them. On this board that puts every pin 0.6 mm off, and USB
-  pins 1 and 5, whose lands are small and off-centre, are then reported as joined to nothing. Its second,
-  independent copper proof reads the slots correctly and finds no open and no short; KiCad's own check finds 0
-  unconnected. The two proofs disagreeing, and the damage test that needs them to agree, are the other three
-  failures.
-- In a trial copy of the check with the slot read at its middle, the same board and the same zip pass all of it:
-  no failures. The check itself has to be put right and run again before this counts; the board is not changed
-  for it.
+- Copper, rebuilt from the Gerber and drill files and held against the schematic: 2 layers, 97 plated holes,
+  96 pads, 32 nets, no shorts and no opens. A second, independent proof agrees (97 plated and 4 unplated
+  holes), and of 10 faults planted in copies of the zip, 10 were noticed.
+- Also passing: KiCad's rule checks of the schematic and the board, board and schematic compared, the zip fresh
+  from the board, the netlist (21 of 21 net groups), the outline (closed), the drill files (97 plated, 4 not
+  plated, in a file of their own), the parts list, the footprints, and one revision everywhere (6-A).
 
-One failure was the board's own and is cured: the schematic's rule check had one error, the clock chip's
-battery pin fed by a coin cell whose symbol did not say it is a power source. The symbol says so now; the board
-file is untouched.
+Earlier the same day the check said FAIL, and the cause was in the check: its first copper proof read each of
+the two USB shell slots at one end instead of its middle, placed the whole drill file by them, and so looked
+for every pin 0.6 mm off and reported USB pins 1 and 5 as joined to nothing. The check was corrected; the
+board, the Gerbers and the zip are the same files as before. One failure had been the board's own and was
+cured in the schematic: the clock chip's battery pin is fed by a coin cell whose symbol did not say it is a
+power source. The symbol says so now; the board file is untouched.
 
-Its warnings, for a look before ordering:
+A pass is not an order. The six warnings wait for a look, and nothing on the board has been changed for any of
+them:
 
 | Warning | What it is |
 |---|---|
-| 11 named nets reach one pin | spare ATmega pins that carry a name and nothing else (TEMP, POT, A2, A3, LED, SPKR, BLUE, GRN, RED, D12, D13) |
-| the name line is 1.00 mm tall | the check asks 1.2 mm for the board's name; see "Still to decide", 2 |
+| 11 named nets reach one pin (A2, A3, BLUE, D12, D13, GRN, LED, POT, RED, SPKR, TEMP) | spare ATmega pins that carry a name and nothing else |
+| the name line is 1.00 mm tall, stroke 0.15 mm | the check asks 1.2 mm for the board's name; see "Still to decide", 2 |
 | the name line "runs under Y2" | it lies inside the clearance margin drawn round the 32 kHz crystal, 0.36 mm below the crystal's can, not under it |
-| `S2`, `UP`, `S3`, `DOWN` across the buttons' outline | the box round each text reaches 0.13 mm into the drawn button body; the letters themselves are clear of it |
-| 4 parts with no body drawn | the battery holder, the FTDI header, the ATmega and the DS1307 have outlines on the silkscreen but none on the drawing layer the check reads |
-| supply track under 0.5 mm | the 5 V supply has pieces 0.3 mm wide where it passes between pins; the whole board draws tens of milliamps |
+| the reference and value of S2 and S3 (`S2`, `UP`, `S3`, `DOWN`) inside the buttons' outline | the box round each text reaches 0.13 mm into the drawn button body; the letters themselves are clear of it |
+| BAT1, JP1, U1 and U2 have no body drawn | the battery holder, the FTDI header, the ATmega and the DS1307 have outlines on the silkscreen but none on the drawing layer the check reads |
+| VCC tracks of 0.30 mm, and no plane | the 5 V supply has pieces 0.3 mm wide where it passes between pins; the whole board draws tens of milliamps |
 
 ### A real connector on the 1:1 print
 
@@ -346,8 +349,8 @@ Everything is in [`docs/CHECKS.txt`](docs/CHECKS.txt), with the commands to run 
   20 warnings where part outlines cross their own pads;
 - KiCad's rule check of the schematic: no errors; 27 warnings, each kind explained;
 - the silkscreen on renders with the parts fitted;
-- the files for a board house, drawn from the zip itself and looked at, and run through the pre-order check,
-  which does not pass yet (see "Open before a first order").
+- the files for a board house, drawn from the zip itself and looked at, and run through the pre-order check:
+  no failures, six warnings (see "Open before a first order").
 
 None of this is a test on hardware.
 

@@ -342,32 +342,47 @@ How to run them again, from the repository's top folder (macOS paths; KiCad 10):
            footprint draws them so, and they are soldered from below
      ok    nothing mirrored: JP1 at the left, the USB slots at the right, as on the board
 
-   The pre-order check (pcb-check, not in this repository), run on the board and the zip, 2 layers:
-     RESULT: FAIL - do not order. Four FAIL lines, one finding, and it lies in the check:
-       FAIL  COPPER       OPEN in the gerbers: VCC, 1 separate pieces (J3.1)
-       FAIL  COPPER       OPEN in the gerbers: GND, 1 separate pieces (J3.5)
-       FAIL  INDEPENDENT  differs from COPPER on open nets: COPPER ['GND', 'VCC'], independent []
-       FAIL  DAMAGE       not proved: the undamaged files are not clean
-     The first copper proof takes a slot in the drill file at its starting end, not its middle, and finds
-     where the drill file lies against the board from the plated hole highest up the board. Here those
-     are the two slots, so every pin is looked for 0.60 mm too high (half the slot's 1.20 mm travel). USB
-     pins 1 and 5 have lands of 1.1 x 1.65 mm that lie off-centre from their holes, and 0.60 mm off they
-     are missed. The second, independent proof reads the slots as slots: 97 plated and 4 unplated holes,
-     96 pads, 32 nets, no shorts or opens. KiCad's own check: 0 unconnected.
-     In a trial copy of the check, changed only to take a slot at its middle, the same board and zip give
-     no failures: COPPER, INDEPENDENT and DAMAGE (10 faults planted, 10 noticed) all pass. That is a
-     trial, not the check: it counts when pcb-check itself is put right and run again.
-     Everything else passes: layers, ERC, DRC, parity, the zip fresh from the board, the netlist proof
-     (21 of 21 net groups), bypass capacitors on 2.54 mm, supply names, the power LED, polarity, the
-     parts list, footprints, fit, the outline, the drill files, one revision everywhere (6-A).
-     Warnings (six once the files are committed): 11 named nets on one pin; the name line 1.00 mm tall;
-     the name line inside the clearance margin of Y2 (0.36 mm below its can, not under it); the boxes of
-     S2, UP, S3 and DOWN 0.13 mm into the drawn button bodies; four parts with no body on the drawing
-     layer (BAT1, JP1, U1, U2); 5 V track pieces 0.30 mm wide.
+   The pre-order check (pcb-check, not in this repository, at its commit a59bad9), run on 2026-12-07 on
+   the board and the zip, 2 layers:
+     RESULT: PASS (first part) and "no failures, 6 warning(s)" (the whole). Its lines on the copper:
+       PASS  COPPER       2 layers, 97 plated holes and 96 pads rebuilt from the gerbers: 32 nets,
+                          no shorts or opens, against the schematic
+       PASS  INDEPENDENT  2 layers, 97 plated and 4 unplated holes, 96 pads, 32 nets: no shorts or
+                          opens, as COPPER; two methods agree
+       PASS  DAMAGE       10 faults in copies of the zip: the independent check noticed 10 of 10,
+                          COPPER 6 of the 6 that change a connection
+       PASS  DRILL FILES  97 plated holes, 4 not plated, in a file of their own, all on the board
+     Also PASS: layers, ERC (0 errors, 27 warnings), DRC (0 errors, 20 warnings), unconnected 0, parity,
+     the zip fresh from the board, the netlist proof (21 of 21 net groups), bypass capacitors on 2.54 mm,
+     the design review, supply names, the URL, the power LED, polarity, fab limits (track 0.203, hole
+     0.400, ring 0.200), the committed tree, one revision everywhere (6-A), the parts list, footprints,
+     fit, sourcing, the placement drawing, layer order, the outline (closed, 68.6 x 40.3 mm).
+     The six warnings, as printed. They wait for a look; nothing on the board was changed for them:
+       WARN  ONE-PIN NETS 11 named nets reach one pin: A2, A3, BLUE, D12, D13, GRN, LED, POT, RED,
+                          SPKR, TEMP
+       WARN  NAME + REV   'METER CLOCK rev6-a   cottageworker.com' is 1.00 mm tall, stroke 0.15:
+                          small to read
+       WARN  NAME + REV   'METER CLOCK rev6-a   cottageworker.com' runs under Y2
+                          (measured: inside Y2's clearance margin, 0.36 mm below its can, not under it)
+       WARN  LABELS       4 labels inside or across a part's outline: S2 ref under S2; S2 value under
+                          S2; S3 ref under S3; S3 value under S3
+                          (measured: each text's box is 0.13 mm into the drawn button body)
+       WARN  BODIES       4 parts with no body drawn on the fab layer: BAT1, JP1, U1, U2
+       WARN  POWER TRACKS no plane, and tracks under 0.50 mm: VCC 0.30
+
+     Before that, the same day, with pcb-check at f671942, the same board and zip gave FAIL: COPPER
+     reported VCC open at J3.1 and GND open at J3.5, INDEPENDENT differed from it, and DAMAGE could not
+     be proved. The cause was in the check. Its first copper proof took a slot in the drill file at its
+     starting end, not its middle, and found where the drill file lies against the board from the
+     plated hole highest up the board. Here those are the two slots, so every pin was looked for
+     0.60 mm too high (half the slot's 1.20 mm travel), and USB pins 1 and 5, whose lands of
+     1.1 x 1.65 mm lie off-centre from their holes, were missed. The check was corrected (a slot at the
+     middle of its route, the origin by a vote over the extreme holes); the board, the Gerbers and the
+     zip are the same files.
 
    The 1:1 print (docs/meter-clock-usb-1to1.pdf, made by tools/make_usb_print.py from the board file):
    US Letter, to be printed at 100 %; the board outline on it is 68.56 x 40.31 mm and the scale bars
    are 50 mm and 2 inches by construction. Whether a given printer keeps the scale is what the bars are
    for.
 
-Not done: laying a real connector on the print, a pre-order check that passes, and anything on hardware.
+Not done: laying a real connector on the print, an order, and anything on hardware.
