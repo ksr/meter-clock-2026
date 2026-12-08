@@ -13,8 +13,8 @@ The pre-order check passes on those files with six warnings.
 
 **rev6-a is now an ordered board and is not changed.** Its board file, its schematic, its Gerber files and the
 order zip stay as they are; a change to the design is a new revision with a new letter. What is left open is not
-a change to the board: the optional header, the screws at one hole, the case, and a real connector tried on the
-1:1 print or on the first bare board. All of it is under "The first order".
+a change to the board: the screws at one hole, the case, and a real connector tried on the 1:1 print or on the
+first bare board. All of it is under "The first order".
 
 ![The board with the standard parts fitted](images/meter-clock-top.png)
 
@@ -353,8 +353,8 @@ it stands"), so the print, or the first bare board, is where a connector is trie
   - **The printed text beside three mounting holes stays where it is.** A 6 mm screw head or a 7 mm washer on
     the part side would cover part of `JP1` and `FTDI` (top left hole; `JP1` starts 0.13 mm from the hole's
     edge), of `C4 100n` (top right) and of `16 MHz` (bottom right).
-  - **JP1 stays where it is,** its body's end 2.54 mm from the top left hole's centre (see "Still to decide",
-    2).
+  - **JP1 stays where it is,** its body's end 2.54 mm from the top left hole's centre (see "Still to decide":
+    the screws at the top left mounting hole).
   - **The labels under the USB connector stay.** `J3 USB mini-B` and `POWER ONLY` begin 2 mm in from the
     connector's left side, because the board's one via and a top-side track are in the way of moving them
     further left.
@@ -364,18 +364,23 @@ it stands"), so the print, or the first bare board, is where a connector is trie
   - **The order did not wait for a connector to be laid on the 1:1 print.**
 - **Three boards in this order** (Ken, 2026-12-07): one set of three at OSH Park, whose 2-layer service sells in
   threes. Nothing on the board changes with the count.
+- **The FTDI header JP1 is fitted, right-angle** (Ken, 2026-12-08). Asked whether the optional header is fitted
+  and which kind, the answer was "Fit, right-angle": a right-angle 6-pin header pointing off the board, as the
+  renders show it. A choice of parts for building the board; the board itself is not changed. What follows from
+  it is under "Still to decide", the screws at the top left mounting hole. C3 and JP2, the option's other two
+  parts, were not part of the question; the schematic and the parts list still mark all three as not fitted as
+  standard, and they stay so, because rev6-a is not changed.
 
 ### Still to decide
 
 None of these changes the board, so none of them held up the order, and none of them needs a new revision.
 
-1. **The optional FTDI header JP1:** whether it is fitted, and which kind: right-angle pointing off the board,
-   as rendered, or straight. A parts choice.
-2. **The screws at the top left mounting hole.** With JP1 fitted, the end of the header's plastic body is
-   2.54 mm from the hole's centre: a screw head wider than 5.08 mm on the part side meets it (a 6 mm head by
-   0.46 mm). Without the header there is nothing there. What goes on the part side of the holes also decides
-   whether the text beside three of them is covered.
-3. **The case.** The board's four mounting holes match the hole pattern in every case drawing; what is not
+1. **The screws at the top left mounting hole.** JP1 is to be fitted (decided 2026-12-08, above), and the end
+   of the header's plastic body is 2.54 mm from the hole's centre. So at that hole a screw head on the part side
+   must be no wider than 5.08 mm (a 6 mm head would meet the header by 0.46 mm), or the screw goes in from the
+   solder side. Which screws, and from which side, is still open. What goes on the part side of the holes also
+   decides whether the text beside three of them is covered.
+2. **The case.** The board's four mounting holes match the hole pattern in every case drawing; what is not
    known is told under "The case" above. A trial cut of each case is still to be made, and the 2-dial cutting
    drawing does not cut the four board holes as it is.
 
